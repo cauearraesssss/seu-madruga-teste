@@ -122,6 +122,11 @@ a{color:inherit;text-decoration:none}
 .topline .right a:hover{color:#fff;text-decoration:underline}
 .sac-footer{color:inherit;text-decoration:none;cursor:pointer}
 .sac-footer:hover{color:#fff;background:#1d1d1d}
+
+.sac-floating{position:fixed;right:18px;bottom:18px;z-index:55;display:flex;align-items:center;gap:8px;padding:11px 15px;border-radius:28px;background:#19c95b;color:#06150a;font-size:12px;font-weight:900;box-shadow:0 4px 18px #0009;border:1px solid #6ce993}
+.sac-floating:hover{filter:brightness(1.08);transform:translateY(-2px)}
+@media(max-width:760px){.sac-floating{right:12px;bottom:12px;padding:10px 13px}}
+
 </style>
 </head>
 
@@ -140,10 +145,10 @@ a{color:inherit;text-decoration:none}
 </header>
 
 <nav class="navbar">
-  <a class="navlink active" href="#inicio" onclick="setSection('tabacaria')"><span class="ico">⌂</span> Início</a>
+  <a class="navlink active" href="#inicio" onclick="goHome()"><span class="ico">⌂</span> Início</a>
   <a class="navlink" href="#tabacaria" onclick="setSection('tabacaria')"><span class="ico">🚬</span> Tabacaria</a>
-  <a class="navlink" href="#conveniencia" onclick="setSection('doces')"><span class="ico">🛒</span> Conveniência</a>
-  <a class="navlink" href="#promocoes" onclick="showAll()"><span class="ico">★</span> Promoções</a>
+  <a class="navlink" href="#conveniencia" onclick="goConvenience()"><span class="ico">🛒</span> Conveniência</a>
+  <a class="navlink" href="#tabacaria" onclick="showAll()"><span class="ico">★</span> Ver Produtos</a>
   <a class="navlink" href="#sobre"><span class="ico">▦</span> Sobre Nós</a>
 </nav>
 
@@ -159,7 +164,6 @@ a{color:inherit;text-decoration:none}
         <button class="side-item" onclick="setFilter('dichavadores')"><span class="em">⚙️</span> Dichavadores <span class="arrow">›</span></button>
         <button class="side-item" onclick="setFilter('seda-filtros')"><span class="em">📦</span> Seda e Filtros <span class="arrow">›</span></button>
         <button class="side-item" onclick="setFilter('bandejas')"><span class="em">▱</span> Bandejas <span class="arrow">›</span></button>
-        <button class="side-item" onclick="setFilter('cases')"><span class="em">🧰</span> Cases e Acessórios <span class="arrow">›</span></button>
         <button class="side-item" onclick="setFilter('tabacaria')"><span class="em">☷</span> Outros Acessórios <span class="arrow">›</span></button>
       </div>
       <div class="side-promo"><span class="crown">♛</span><span>Qualidade<br>e preço justo!</span></div>
@@ -252,6 +256,7 @@ a{color:inherit;text-decoration:none}
     </form>
   </div>
 </div>
+<a class="sac-floating" href="https://wa.me/5521997384023?text=Ol%C3%A1%21%20Preciso%20de%20ajuda%20com%20a%20Banca%20Seu%20Madruga." target="_blank" rel="noopener noreferrer" aria-label="Falar com o SAC pelo WhatsApp">☏ &nbsp; Falar com SAC</a>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -291,18 +296,32 @@ function productCard(p){
 
 function renderProducts(){
   const query = searchTerm.trim().toLocaleLowerCase("pt-BR");
-  let shown = products.filter(p=>{
-    const matchesSearch = !query || p.name.toLocaleLowerCase("pt-BR").includes(query);
-    const matchesFilter = currentFilter==="all" || p.category===currentFilter || p.sub===currentFilter;
-    return matchesSearch && matchesFilter;
-  });
+  const matchingProducts = products.filter(p =>
+    !query || p.name.toLocaleLowerCase("pt-BR").includes(query)
+  );
+
+  let shown;
+  if (query) {
+    shown = matchingProducts;
+  } else if (currentFilter === "all" || currentFilter === "tabacaria") {
+    shown = matchingProducts.filter(p => p.category === "tabacaria");
+  } else {
+    shown = matchingProducts.filter(p =>
+      p.category === currentFilter || p.sub === currentFilter
+    );
+  }
 
   document.getElementById("productGrid").innerHTML = shown.length
     ? shown.map(productCard).join("")
     : '<div class="no-results">Nenhum produto encontrado nessa categoria.</div>';
 
-  const convenience = products.filter(p=>p.category!=="tabacaria");
+  const convenience = matchingProducts.filter(p => p.category !== "tabacaria");
   document.getElementById("convenienceGrid").innerHTML = convenience.map(productCard).join("");
+
+  const convenienceSection = document.getElementById("conveniencia");
+  convenienceSection.style.display = (!query && (currentFilter === "all" || currentFilter === "tabacaria"))
+    ? "block"
+    : "none";
 
   const titles = {
     tabacaria:"Destaques da Tabacaria",
@@ -312,26 +331,45 @@ function renderProducts(){
     dichavadores:"Dichavadores",
     "seda-filtros":"Sedas e Filtros",
     bandejas:"Bandejas",
-    cases:"Cases e Acessórios",
     doces:"Doces e Chocolates",
     salgadinhos:"Salgadinhos",
     biscoitos:"Biscoitos",
     utilidades:"Utilidades",
-    all:"Todos os Produtos"
+    all: query ? "Resultados da Busca" : "Destaques da Tabacaria"
   };
 
   document.getElementById("catalogTitle").textContent = titles[currentFilter] || "Destaques da Tabacaria";
-  document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b.dataset.filter===currentFilter));
+  document.querySelectorAll(".filter").forEach(b =>
+    b.classList.toggle("active", b.dataset.filter === currentFilter)
+  );
 }
 
 function setFilter(filter){
-  currentFilter=filter;
+  searchTerm = "";
+  document.getElementById("searchInput").value = "";
+  currentFilter = filter;
   renderProducts();
   document.getElementById("tabacaria").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
 function setSection(section){
   setFilter(section);
+}
+
+function goHome(){
+  searchTerm = "";
+  document.getElementById("searchInput").value = "";
+  currentFilter = "tabacaria";
+  renderProducts();
+  document.getElementById("inicio").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function goConvenience(){
+  searchTerm = "";
+  document.getElementById("searchInput").value = "";
+  currentFilter = "all";
+  renderProducts();
+  document.getElementById("conveniencia").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
 function showAll(){
@@ -409,7 +447,7 @@ function openCheckout(){
     return;
   }
 
-  openDrawer();
+  closeDrawer();
   document.getElementById("checkoutModal").classList.add("show");
 }
 
