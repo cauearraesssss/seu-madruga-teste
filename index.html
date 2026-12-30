@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
 <meta name="description" content="Banca Seu Madruga — conveniência e acessórios. Faça seu pedido pelo WhatsApp.">
-<title>Banca Seu Madruga | Tabacaria & Conveniência</title>
+<title>Banca Seu Madruga | Acessórios, Presentes & Conveniência</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Roboto+Condensed:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -51,7 +51,7 @@ a{color:inherit;text-decoration:none}
 .side-promo .crown{font-size:27px;color:var(--gold)}
 .main-content{min-width:0}
 .top-showcase{display:grid;grid-template-columns:minmax(0,1fr) 254px;gap:10px;align-items:stretch}
-.tab-banner{height:245px;border:1px solid #4a4a4a;border-radius:8px;overflow:hidden;background-image:url("banner-tabacaria.jpg");background-size:100% 100%;background-position:center}
+.tab-banner{height:245px;border:1px solid #4a4a4a;border-radius:8px;overflow:hidden;background-image:none;background-size:100% 100%;background-position:center}
 .cart-panel{border:1px solid #444;border-radius:8px;background:linear-gradient(145deg,#141414,#080808);padding:10px 12px;min-height:245px;display:flex;flex-direction:column;box-shadow:0 2px 10px #0008}
 .cart-heading{display:flex;align-items:center;gap:9px;border-bottom:1px solid #444;padding:2px 0 10px;font-size:17px;font-weight:900}
 .cart-empty{flex:1;margin:12px 0;background:#101010;border:1px solid #222;border-radius:7px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;color:#aaa;min-height:120px}
@@ -74,7 +74,7 @@ a{color:inherit;text-decoration:none}
 .product-card{min-width:0;background:linear-gradient(155deg,#171717,#090909);border:1px solid #3b3b3b;border-radius:8px;padding:8px 8px 9px;display:flex;flex-direction:column;box-shadow:0 3px 9px #0009;transition:transform .18s,border-color .18s}
 .product-card:hover{transform:translateY(-3px);border-color:#777}
 .product-photo{height:116px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse,#262626,#0d0d0d 72%);border-radius:5px}
-.product-photo img{width:100%;height:100%;object-fit:contain;display:block}
+.product-photo img{width:100%;height:100%;object-fit:contain;display:block}.product-photo.image-missing::after{content:"FOTO INDISPONÍVEL";color:#fff;font-size:11px;font-weight:800;letter-spacing:1px}
 .product-name{font-size:13px;font-weight:800;text-align:center;line-height:1.18;min-height:34px;margin:8px 0 4px}
 .product-price{font-family:"Barlow Condensed";font-size:22px;font-weight:900;text-align:center;margin:0 0 7px}
 .add-button{width:100%;display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid #666;border-radius:5px;background:linear-gradient(#3a3a3a,#202020);color:#fff;padding:8px 4px;font-size:11px;font-weight:900;text-transform:uppercase}
@@ -146,7 +146,7 @@ html,body{background:#000!important;color:#fff!important}
 .side-item:hover{background:#fff!important;color:#000!important}
 .side-promo{background:#000!important;color:#fff!important;border:1px solid #fff!important;border-radius:0!important}
 .side-promo .crown{color:#fff!important}
-.tab-banner{border:1px solid #fff!important;border-radius:0!important}
+.tab-banner{border:1px solid #fff!important;border-radius:0!important;background:#000!important;background-image:none!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;color:#fff;font:900 clamp(24px,4vw,48px) "Barlow Condensed";letter-spacing:2px}.tab-banner small{font:600 13px "Roboto Condensed";letter-spacing:1px;color:#fff}
 .cart-empty{background:#000!important;color:#fff!important;border:1px solid #fff!important;border-radius:0!important}
 .cart-empty .bigcart,.cart-empty strong{color:#fff!important}
 .checkout-button,.form-submit{background:#fff!important;color:#000!important;border:1px solid #fff!important;text-shadow:none!important;border-radius:0!important;box-shadow:none!important}
@@ -207,9 +207,9 @@ body,main,.page,.catalog,.sidebox,.cart-panel,.product-card,.product-photo,.draw
 
 <nav class="navbar">
   <a class="navlink active" href="#inicio" onclick="goHome()"><span class="ico">⌂</span> Início</a>
-  <a class="navlink" href="#tabacaria" onclick="setSection('tabacaria')"><span class="ico">🚬</span> Tabacaria</a>
+  <a class="navlink" href="#catalogo" onclick="setSection('acessorios')"><span class="ico">🎁</span> Acessórios</a>
   <a class="navlink" href="#conveniencia" onclick="goConvenience()"><span class="ico">🛒</span> Conveniência</a>
-  <a class="navlink" href="#tabacaria" onclick="showAll()"><span class="ico">★</span> Ver Produtos</a>
+  <a class="navlink" href="#catalogo" onclick="showAll()"><span class="ico">★</span> Ver Produtos</a>
   <a class="navlink" href="#sobre"><span class="ico">▦</span> Sobre Nós</a>
 </nav>
 
@@ -237,7 +237,7 @@ body,main,.page,.catalog,.sidebox,.cart-panel,.product-card,.product-photo,.draw
         <button class="side-item" onclick="setFilter('doces')"><span class="em">🍬</span> Doces e Chocolates <span class="arrow">›</span></button>
         <button class="side-item" onclick="setFilter('salgadinhos')"><span class="em">🍿</span> Salgadinhos <span class="arrow">›</span></button>
         <button class="side-item" onclick="setFilter('biscoitos')"><span class="em">🍪</span> Biscoitos <span class="arrow">›</span></button>
-        <button class="side-item" onclick="setFilter('utilidades')"><span class="em">⭐</span> Utilidades <span class="arrow">›</span></button>
+
         <button class="side-item" onclick="setFilter('all')"><span class="em">➕</span> Ver tudo <span class="arrow">›</span></button>
       </div>
     </div>
@@ -245,7 +245,7 @@ body,main,.page,.catalog,.sidebox,.cart-panel,.product-card,.product-photo,.draw
 
   <div class="main-content">
     <div class="top-showcase">
-      <div class="tab-banner" role="img" aria-label="Banner Tabacaria — isqueiros, cinzeiros e acessórios"></div>
+      <div class="tab-banner" role="img" aria-label="Acessórios e presentes da Banca Seu Madruga"><span>ACESSÓRIOS &amp; PRESENTES</span><small>Escolha seus favoritos</small></div>
       <aside class="cart-panel">
         <div class="cart-heading">🛒 Seu Carrinho</div>
         <div class="cart-empty" id="cartSummary">
@@ -256,7 +256,7 @@ body,main,.page,.catalog,.sidebox,.cart-panel,.product-card,.product-photo,.draw
       </aside>
     </div>
 
-    <section class="catalog" id="tabacaria">
+    <section class="catalog" id="catalogo">
       <div class="catalog-tools">
         <label class="catalog-search"><span>⌕</span><input id="searchInput" type="search" placeholder="Buscar produto no catálogo..." aria-label="Buscar produtos"></label>
         <button class="catalog-cart" onclick="openDrawer()" aria-label="Abrir carrinho">🛒 <span id="cartBubble">0</span> Carrinho</button>
@@ -266,23 +266,18 @@ body,main,.page,.catalog,.sidebox,.cart-panel,.product-card,.product-photo,.draw
         <label style="display:flex;align-items:center;gap:7px;font-size:12px;color:#ffffff">Ordenar <select id="sortSelect" aria-label="Ordenar produtos" style="border:1px solid #dce5dd;background:#000000;color:#ffffff;border-radius:7px;padding:7px"><option value="featured">Recomendados</option><option value="price-asc">Menor preço</option><option value="price-desc">Maior preço</option><option value="name">Nome A–Z</option></select></label>
       </div>
       <div class="filters" id="filters">
-        <button class="filter active" data-filter="tabacaria" onclick="setFilter('tabacaria')">Tabacaria</button>
+        <button class="filter active" data-filter="acessorios" onclick="setFilter('acessorios')">Acessórios</button>
         <button class="filter" data-filter="conveniencia" onclick="setFilter('conveniencia')">Conveniência</button>
         <button class="filter" data-filter="bebidas" onclick="setFilter('bebidas')">Bebidas</button>
         <button class="filter" data-filter="doces" onclick="setFilter('doces')">Doces</button>
         <button class="filter" data-filter="salgadinhos" onclick="setFilter('salgadinhos')">Salgadinhos</button>
-        <button class="filter" data-filter="utilidades" onclick="setFilter('utilidades')">Utilidades</button>
+
         <button class="filter" data-filter="all" onclick="setFilter('all')">Todos</button>
       </div>
       <div class="product-grid" id="productGrid"></div>
     </section>
   </div>
 </div>
-
-<section class="catalog" id="conveniencia" style="margin-top:12px;display:none">
-  <div class="catalog-head"><h2>🛒 Conveniência</h2><small onclick="setFilter('all')">Ver todos →</small></div>
-  <div class="product-grid" id="convenienceGrid"></div>
-</section>
 
 <section class="catalog" id="sobre" style="margin-top:12px">
   <div class="catalog-head"><h2>♛ Sobre a Banca Seu Madruga</h2></div>
@@ -314,11 +309,11 @@ body,main,.page,.catalog,.sidebox,.cart-panel,.product-card,.product-photo,.draw
     <p style="color:#aaa;font-size:13px">Confira seus dados. O WhatsApp abrirá com o resumo do pedido.</p>
     <form id="checkoutForm">
       <div class="form-grid">
-        <div class="field"><label for="name">Nome *</label><input id="name" required placeholder="Seu nome"></div>
-        <div class="field"><label for="phone">WhatsApp *</label><input id="phone" required placeholder="(21) 99999-9999"></div>
+        <div class="field"><label for="name">Nome *</label><input id="name" autocomplete="name" required maxlength="80" placeholder="Seu nome"></div>
+        <div class="field"><label for="phone">WhatsApp *</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" required minlength="10" maxlength="16" placeholder="(21) 99999-9999"></div>
         <div class="field"><label for="delivery">Recebimento</label><select id="delivery"><option>Entrega</option><option>Retirada combinada</option></select></div>
         <div class="field"><label for="payment">Pagamento</label><select id="payment"><option>Pix</option><option>Dinheiro</option><option>Cartão</option></select></div>
-        <div class="field full"><label for="address">Endereço</label><input id="address" placeholder="Rua, número, bairro e cidade"></div>
+        <div class="field full"><label for="address">Endereço</label><input id="address" autocomplete="street-address" maxlength="180" placeholder="Rua, número, bairro e cidade"></div>
         <div class="field full"><label for="observation">Observação</label><textarea id="observation" rows="2" placeholder="Referência, troco ou observação"></textarea></div>
       </div>
       <button class="form-submit" type="submit">ENVIAR PEDIDO PELO WHATSAPP</button>
@@ -332,14 +327,14 @@ body,main,.page,.catalog,.sidebox,.cart-panel,.product-card,.product-photo,.draw
 const WHATSAPP_NUMBER = "5521997384023";
 
 const products = [
-  {id:1,name:"Cinzeiro Decorativo Personalizado",category:"tabacaria",sub:"personalizados",price:39.99,image:"cinzeiro.jpg"},
-  {id:2,name:"Caneca Personalizada",category:"tabacaria",sub:"canecas",price:29.99,image:"https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=700&auto=format&fit=crop"},
-  {id:3,name:"Copo Térmico",category:"tabacaria",sub:"copos",price:39.99,image:"https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=700&auto=format&fit=crop"},
-  {id:4,name:"Chaveiro Personalizado",category:"tabacaria",sub:"chaveiros",price:12.99,image:"https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=700&auto=format&fit=crop"},
-  {id:5,name:"Bandeja Decorativa Personalizada",category:"tabacaria",sub:"bandejas",price:34.99,image:"bandeja.jpg"},
-  {id:6,name:"Kit Presente Personalizado",category:"tabacaria",sub:"presentes",price:59.99,image:"https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=700&auto=format&fit=crop"},
-  {id:27,name:"Garrafa Térmica",category:"tabacaria",sub:"garrafas",price:49.99,image:"https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=700&auto=format&fit=crop"},
-  {id:28,name:"Porta-Objetos Decorativo",category:"tabacaria",sub:"organizadores",price:24.99,image:"https://images.unsplash.com/photo-1603006905003-be475563bc59?w=700&auto=format&fit=crop"},
+  {id:1,name:"Cinzeiro Decorativo Personalizado",category:"acessorios",sub:"personalizados",price:39.99,image:"cinzeiro.jpg"},
+  {id:2,name:"Caneca Personalizada",category:"acessorios",sub:"canecas",price:29.99,image:"https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=700&auto=format&fit=crop"},
+  {id:3,name:"Copo Térmico",category:"acessorios",sub:"copos",price:39.99,image:"https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=700&auto=format&fit=crop"},
+  {id:4,name:"Chaveiro Personalizado",category:"acessorios",sub:"chaveiros",price:12.99,image:"https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=700&auto=format&fit=crop"},
+  {id:5,name:"Bandeja Decorativa Personalizada",category:"acessorios",sub:"bandejas",price:34.99,image:"bandeja.jpg"},
+  {id:6,name:"Kit Presente Personalizado",category:"acessorios",sub:"presentes",price:59.99,image:"https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=700&auto=format&fit=crop"},
+  {id:27,name:"Garrafa Térmica",category:"acessorios",sub:"garrafas",price:49.99,image:"https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=700&auto=format&fit=crop"},
+  {id:28,name:"Porta-Objetos Decorativo",category:"acessorios",sub:"organizadores",price:24.99,image:"https://images.unsplash.com/photo-1603006905003-be475563bc59?w=700&auto=format&fit=crop"},
   {id:7,name:"Coca-Cola Original Lata 350ml",category:"bebidas",sub:"bebidas",price:5.99,image:"https://santaluzia.vtexassets.com/arquivos/ids/997380/556297.jpg?v=638525861586730000"},
   {id:8,name:"Guaraná Antarctica Lata 350ml",category:"bebidas",sub:"bebidas",price:5.99,image:"https://choppbrahmaexpress.vtexassets.com/arquivos/ids/158480-800-800?aspect=true&height=800&v=638854247184600000&width=800"},
   {id:9,name:"Água Mineral Crystal 500ml",category:"bebidas",sub:"bebidas",price:3.99,image:"https://superirmao.com.br/storage/uploads/5XLhwdFwwwRxKtA4MIhGnZtK1jLbfQ5CjPzBG7zx.jpeg"},
@@ -359,12 +354,23 @@ const products = [
   {id:23,name:"Bauducco Cookies Chocolate 60g",category:"biscoitos",sub:"biscoitos",price:4.99,image:"https://lojabauducco.vteximg.com.br/arquivos/ids/160524/Cookies-Chocolate-24_60g_7891962054476-1.jpg?v=638846662516700000"},
   {id:24,name:"Bauducco Wafer Chocolate 140g",category:"biscoitos",sub:"biscoitos",price:6.99,image:"https://precolandia.vtexassets.com/arquivos/ids/261829/110507-0d.jpg?v=638804371447200000"},
   {id:25,name:"Club Social Original 106g",category:"biscoitos",sub:"biscoitos",price:6.99,image:"https://assets.ibecom.com.br/ib.item.image.large/l-a2041d3654c34f8aad2ec3cd4a6eec99.jpeg"},
-  {id:26,name:"Copo Térmico",category:"utilidades",sub:"utilidades",price:29.99,image:"https://cdn.superproatacado.com.br/storage/superproatacado/1000/copo-termico-sem-tampa-em-aco-inoxidavel-preto-473ml-collins17697081265411674.jpeg"}
+
 ];
 
 let cart = [];
-try { cart = JSON.parse(localStorage.getItem("seuMadrugaCart") || "[]"); if (!Array.isArray(cart)) cart = []; } catch (_) { cart = []; }
-let currentFilter = "tabacaria";
+try {
+  const savedCart = JSON.parse(localStorage.getItem("seuMadrugaCart") || "[]");
+  if (Array.isArray(savedCart)) {
+    cart = savedCart.map(saved => {
+      const product = products.find(p => p.id === Number(saved.id));
+      const qty = Math.floor(Number(saved.qty));
+      return product && Number.isFinite(qty) && qty > 0 && qty <= 99
+        ? {...product, qty}
+        : null;
+    }).filter(Boolean);
+  }
+} catch (_) { cart = []; }
+let currentFilter = "acessorios";
 let sortMode = "featured";
 let searchTerm = "";
 
@@ -372,7 +378,7 @@ const money = n => n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 
 function productCard(p){
   return `<article class="product-card">
-    <div class="product-photo"><img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/500x400/111/eee?text=Banca+Seu+Madruga'"></div>
+    <div class="product-photo"><img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.onerror=null;this.style.display='none';this.parentElement.classList.add('image-missing')"></div>
     <div class="product-name">${p.name}</div>
     <div class="product-price">${money(p.price)}</div>
     <button class="add-button" onclick="addToCart(${p.id})">🛒 &nbsp; Adicionar</button>
@@ -389,9 +395,9 @@ function renderProducts(){
   if (query || currentFilter === "all") {
     shown = matchingProducts;
   } else if (currentFilter === "conveniencia") {
-    shown = matchingProducts.filter(p => p.category !== "tabacaria");
-  } else if (currentFilter === "tabacaria") {
-    shown = matchingProducts.filter(p => p.category === "tabacaria");
+    shown = matchingProducts.filter(p => p.category !== "acessorios");
+  } else if (currentFilter === "acessorios") {
+    shown = matchingProducts.filter(p => p.category === "acessorios");
   } else {
     shown = matchingProducts.filter(p =>
       p.category === currentFilter || p.sub === currentFilter
@@ -407,7 +413,7 @@ function renderProducts(){
   document.getElementById("conveniencia").style.display = "none";
 
   const titles = {
-    tabacaria:"Destaques da Tabacaria",
+    acessorios:"Acessórios e Presentes",
     conveniencia:"Toda a Conveniência",
     personalizados:"Personalizados",
     canecas:"Canecas",
@@ -420,7 +426,7 @@ function renderProducts(){
     doces:"Doces e Chocolates",
     salgadinhos:"Salgadinhos",
     biscoitos:"Biscoitos",
-    utilidades:"Utilidades",
+
     bebidas:"Bebidas",
     energeticos:"Energéticos",
     isotonicos:"Isotônicos",
@@ -429,7 +435,7 @@ function renderProducts(){
     all: query ? "Resultados da Busca" : "Todos os Produtos"
   };
 
-  document.getElementById("catalogTitle").textContent = titles[currentFilter] || "Destaques da Tabacaria";
+  document.getElementById("catalogTitle").textContent = titles[currentFilter] || "Acessórios e Presentes";
   document.querySelectorAll(".filter").forEach(b =>
     b.classList.toggle("active", b.dataset.filter === currentFilter)
   );
@@ -440,7 +446,7 @@ function setFilter(filter){
   document.getElementById("searchInput").value = "";
   currentFilter = filter;
   renderProducts();
-  document.getElementById("tabacaria").scrollIntoView({behavior:"smooth",block:"start"});
+  document.getElementById("catalogo").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
 function setSection(section){
@@ -450,7 +456,7 @@ function setSection(section){
 function goHome(){
   searchTerm = "";
   document.getElementById("searchInput").value = "";
-  currentFilter = "tabacaria";
+  currentFilter = "acessorios";
   renderProducts();
   document.getElementById("inicio").scrollIntoView({behavior:"smooth",block:"start"});
 }
@@ -460,7 +466,7 @@ function goConvenience(){
   document.getElementById("searchInput").value = "";
   currentFilter = "conveniencia";
   renderProducts();
-  document.getElementById("tabacaria").scrollIntoView({behavior:"smooth",block:"start"});
+  document.getElementById("catalogo").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
 function showAll(){
@@ -469,9 +475,10 @@ function showAll(){
 
 function addToCart(id){
   const p=products.find(x=>x.id===id);
+  if(!p)return;
   const item=cart.find(x=>x.id===id);
 
-  if(item)item.qty++;
+  if(item)item.qty=Math.min(item.qty+1,99);
   else cart.push({...p,qty:1});
 
   updateCart();
@@ -482,7 +489,7 @@ function changeQty(id,delta){
   const item=cart.find(x=>x.id===id);
   if(!item)return;
 
-  item.qty+=delta;
+  item.qty=Math.min(99,item.qty+delta);
 
   if(item.qty<=0){
     cart=cart.filter(x=>x.id!==id);
@@ -579,6 +586,12 @@ document.getElementById("checkoutForm").addEventListener("submit",e=>{
   const payment=document.getElementById("payment").value;
   const address=document.getElementById("address").value.trim();
   const observation=document.getElementById("observation").value.trim();
+
+  if(phone.replace(/\D/g,"").length < 10){
+    alert("Informe um WhatsApp válido com DDD.");
+    document.getElementById("phone").focus();
+    return;
+  }
 
   if(delivery==="Entrega"&&!address){
     alert("Informe o endereço para entrega.");
