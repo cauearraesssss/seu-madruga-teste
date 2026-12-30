@@ -196,6 +196,12 @@ body,main,.page,.catalog,.sidebox,.cart-panel,.product-card,.product-photo,.draw
 
 .tabacaria-info{grid-column:1/-1;min-height:250px;padding:38px 24px;border:1px solid #444;background:linear-gradient(135deg,#111,#050505);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:10px;color:#fff}
 .tabacaria-info .tabacaria-mark{font-size:38px;margin-bottom:8px}
+.tabacaria-info{border-color:#fff!important;background:#000!important;border-radius:0!important}
+.tabacaria-info p{color:#fff!important}
+.tabacaria-tags{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:-4px 0 20px}
+.tabacaria-tags span{border:1px solid #fff;padding:7px 11px;font-size:10px;font-weight:800;letter-spacing:1px;color:#fff}
+.tabacaria-info .tabacaria-actions a{background:#fff;color:#000;border:1px solid #fff;border-radius:0;padding:14px 22px;font-weight:900}
+.tabacaria-info .tabacaria-actions a:hover{background:#000;color:#fff}
 .tabacaria-info h3{font-size:25px;letter-spacing:2px;margin:0 0 10px;font-weight:800}
 .tabacaria-info p{color:#ccc;max-width:460px;line-height:1.6;margin:0 0 20px}
 .tabacaria-info a{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;background:#fff;color:#080808;border-radius:6px;font-weight:800;font-size:13px;letter-spacing:.5px}
@@ -423,7 +429,15 @@ function renderProducts(){
   if (sortMode === "price-desc") shown.sort((a,b)=>b.price-a.price);
   if (sortMode === "name") shown.sort((a,b)=>a.name.localeCompare(b.name,"pt-BR"));
   document.getElementById("productGrid").innerHTML = currentFilter === "tabacaria" && !query
-    ? '<div class="tabacaria-info"><div class="tabacaria-mark">♨</div><h3>TABACARIA SEU MADRUGA</h3><p>Área exclusiva da tabacaria. Para consultar atendimento, informações e disponibilidade, fale diretamente com nossa equipe.</p><div class="tabacaria-actions"><a href="https://wa.me/5521997384023?text=Ol%C3%A1%21%20Quero%20consultar%20a%20tabacaria." target="_blank" rel="noopener noreferrer">CONSULTAR PELO WHATSAPP</a><button type="button" onclick="setFilter('conveniencia')">VER CONVENIÊNCIA</button></div></div>'
+    ? `<div class="tabacaria-info">
+        <div class="tabacaria-mark">♨</div>
+        <h3>TABACARIA SEU MADRUGA</h3>
+        <p>Quer consultar os itens personalizados e decorativos disponíveis? Fale direto com a nossa equipe pelo WhatsApp e confira modelos, opções e disponibilidade.</p>
+        <div class="tabacaria-tags"><span>PERSONALIZADOS</span><span>DECORAÇÃO</span><span>SOB CONSULTA</span></div>
+        <div class="tabacaria-actions">
+          <a href="https://wa.me/5521997384023?text=Ol%C3%A1%21%20Vim%20pelo%20site%20Seu%20Madruga%20e%20quero%20consultar%20os%20itens%20personalizados%20e%20decorativos%20da%20tabacaria." target="_blank" rel="noopener noreferrer">☏ &nbsp; FALAR DIRETO NO WHATSAPP</a>
+        </div>
+      </div>`
     : shown.length ? shown.map(productCard).join("")
     : '<div class="no-results">Nenhum produto encontrado. Tente outro termo ou categoria.</div>';
   document.getElementById("conveniencia").style.display = "none";
