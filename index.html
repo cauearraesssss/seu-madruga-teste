@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
-<meta name="description" content="Banca Seu Madruga — conveniência e acessórios. Faça seu pedido pelo WhatsApp.">
-<title>Banca Seu Madruga | Acessórios, Presentes & Conveniência</title>
+<meta name="description" content="Banca Seu Madruga — tabacaria e conveniência. Faça seu pedido pelo WhatsApp.">
+<title>Banca Seu Madruga | Tabacaria & Conveniência</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -193,6 +193,12 @@ html,body{background:#000!important;color:#fff!important}
 body,main,.page,.catalog,.sidebox,.cart-panel,.product-card,.product-photo,.drawer,.modal-card,.navbar,.footer,.topline{background-color:#000!important;color:#fff!important}
 .checkout-button,.form-submit,.sac-floating,.filter.active,.filter:hover,.navlink.active,.navlink:hover,.add-button{background:#fff!important;color:#000!important;border-color:#fff!important}
 .product-name,.product-price,.catalog-head h2,.side-title,.side-item,.footer,.footer-cell,.footer-cell small{color:#fff!important}
+
+.tabacaria-info{grid-column:1/-1;min-height:250px;padding:38px 24px;border:1px solid #444;background:linear-gradient(135deg,#111,#050505);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:10px;color:#fff}
+.tabacaria-info .tabacaria-mark{font-size:38px;margin-bottom:8px}
+.tabacaria-info h3{font-size:25px;letter-spacing:2px;margin:0 0 10px;font-weight:800}
+.tabacaria-info p{color:#ccc;max-width:460px;line-height:1.6;margin:0 0 20px}
+.tabacaria-info a{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;background:#fff;color:#080808;border-radius:6px;font-weight:800;font-size:13px;letter-spacing:.5px}
 </style>
 </head>
 
@@ -207,7 +213,8 @@ body,main,.page,.catalog,.sidebox,.cart-panel,.product-card,.product-photo,.draw
 
 <nav class="navbar">
   <a class="navlink active" href="#inicio" onclick="goHome()"><span class="ico">⌂</span> Início</a>
-  <a class="navlink" href="#catalogo" onclick="setSection('acessorios')"><span class="ico">🎁</span> Acessórios</a>
+  <a class="navlink" href="#catalogo" onclick="setSection('tabacaria')"><span class="ico">♨</span> Tabacaria</a>
+  <a class="navlink" href="#catalogo" onclick="setSection('acessorios')"><span class="ico">▣</span> Outros itens</a>
   <a class="navlink" href="#conveniencia" onclick="goConvenience()"><span class="ico">🛒</span> Conveniência</a>
   <a class="navlink" href="#catalogo" onclick="showAll()"><span class="ico">★</span> Ver Produtos</a>
   <a class="navlink" href="#sobre"><span class="ico">▦</span> Sobre Nós</a>
@@ -217,18 +224,20 @@ body,main,.page,.catalog,.sidebox,.cart-panel,.product-card,.product-photo,.draw
 <div class="main-layout">
   <aside class="sidebar">
     <div class="sidebox">
-      <div class="side-title"><span class="ico">♛</span> ACESSÓRIOS & PRESENTES</div>
+      <div class="side-title"><span class="ico">♨</span> TABACARIA</div>
       <div class="side-list">
-        <button class="side-item" onclick="setFilter('personalizados')"><span class="em">✍️</span> Personalizados <span class="arrow">›</span></button>
-        <button class="side-item" onclick="setFilter('canecas')"><span class="em">☕</span> Canecas <span class="arrow">›</span></button>
-        <button class="side-item" onclick="setFilter('copos')"><span class="em">🥤</span> Copos térmicos <span class="arrow">›</span></button>
-        <button class="side-item" onclick="setFilter('garrafas')"><span class="em">🍶</span> Garrafas térmicas <span class="arrow">›</span></button>
-        <button class="side-item" onclick="setFilter('chaveiros')"><span class="em">🔑</span> Chaveiros <span class="arrow">›</span></button>
+        <button class="side-item" onclick="setFilter('tabacaria')"><span class="em">♨</span> Área da tabacaria <span class="arrow">›</span></button>
+        <a class="side-item" href="https://wa.me/5521997384023?text=Ol%C3%A1%21%20Quero%20consultar%20a%20disponibilidade%20da%20tabacaria." target="_blank" rel="noopener noreferrer"><span class="em">☏</span> Consultar atendimento <span class="arrow">›</span></a>
+      </div>
+      <div class="side-promo"><span class="crown">♛</span><span>Consulte o<br>atendimento!</span></div>
+    </div>
+    <div class="sidebox">
+      <div class="side-title"><span class="ico">▣</span> OUTROS ITENS</div>
+      <div class="side-list">
         <button class="side-item" onclick="setFilter('bandejas')"><span class="em">▱</span> Bandejas decorativas <span class="arrow">›</span></button>
         <button class="side-item" onclick="setFilter('presentes')"><span class="em">🎁</span> Kits para presente <span class="arrow">›</span></button>
         <button class="side-item" onclick="setFilter('organizadores')"><span class="em">▣</span> Porta-objetos <span class="arrow">›</span></button>
       </div>
-      <div class="side-promo"><span class="crown">♛</span><span>Qualidade<br>e preço justo!</span></div>
     </div>
     <div class="sidebox">
       <div class="side-title"><span class="ico">🛒</span> CONVENIÊNCIA</div>
@@ -245,7 +254,7 @@ body,main,.page,.catalog,.sidebox,.cart-panel,.product-card,.product-photo,.draw
 
   <div class="main-content">
     <div class="top-showcase">
-      <div class="tab-banner" role="img" aria-label="Acessórios e presentes da Banca Seu Madruga"><span>ACESSÓRIOS &amp; PRESENTES</span><small>Escolha seus favoritos</small></div>
+      <div class="tab-banner" role="img" aria-label="Tabacaria e conveniência da Banca Seu Madruga"><span>BANCA SEU MADRUGA</span><small>Tabacaria &amp; Conveniência</small></div>
       <aside class="cart-panel">
         <div class="cart-heading">🛒 Seu Carrinho</div>
         <div class="cart-empty" id="cartSummary">
@@ -262,11 +271,12 @@ body,main,.page,.catalog,.sidebox,.cart-panel,.product-card,.product-photo,.draw
         <button class="catalog-cart" onclick="openDrawer()" aria-label="Abrir carrinho">🛒 <span id="cartBubble">0</span> Carrinho</button>
       </div>
       <div class="catalog-head">
-        <h2><span>♨</span> <span id="catalogTitle">Acessórios e Presentes</span></h2>
+        <h2><span>♨</span> <span id="catalogTitle">Tabacaria</span></h2>
         <label style="display:flex;align-items:center;gap:7px;font-size:12px;color:#ffffff">Ordenar <select id="sortSelect" aria-label="Ordenar produtos" style="border:1px solid #dce5dd;background:#000000;color:#ffffff;border-radius:7px;padding:7px"><option value="featured">Recomendados</option><option value="price-asc">Menor preço</option><option value="price-desc">Maior preço</option><option value="name">Nome A–Z</option></select></label>
       </div>
       <div class="filters" id="filters">
-        <button class="filter active" data-filter="acessorios" onclick="setFilter('acessorios')">Acessórios</button>
+        <button class="filter active" data-filter="tabacaria" onclick="setFilter('tabacaria')">Tabacaria</button>
+        <button class="filter" data-filter="acessorios" onclick="setFilter('acessorios')">Outros itens</button>
         <button class="filter" data-filter="conveniencia" onclick="setFilter('conveniencia')">Conveniência</button>
         <button class="filter" data-filter="bebidas" onclick="setFilter('bebidas')">Bebidas</button>
         <button class="filter" data-filter="doces" onclick="setFilter('doces')">Doces</button>
@@ -366,7 +376,7 @@ try {
     }).filter(Boolean);
   }
 } catch (_) { cart = []; }
-let currentFilter = "acessorios";
+let currentFilter = "tabacaria";
 let sortMode = "featured";
 let searchTerm = "";
 
@@ -388,7 +398,9 @@ function renderProducts(){
   );
 
   let shown;
-  if (query || currentFilter === "all") {
+  if (currentFilter === "tabacaria" && !query) {
+    shown = [];
+  } else if (query || currentFilter === "all") {
     shown = matchingProducts;
   } else if (currentFilter === "conveniencia") {
     shown = matchingProducts.filter(p => p.category !== "acessorios");
@@ -403,19 +415,16 @@ function renderProducts(){
   if (sortMode === "price-asc") shown.sort((a,b)=>a.price-b.price);
   if (sortMode === "price-desc") shown.sort((a,b)=>b.price-a.price);
   if (sortMode === "name") shown.sort((a,b)=>a.name.localeCompare(b.name,"pt-BR"));
-  document.getElementById("productGrid").innerHTML = shown.length
-    ? shown.map(productCard).join("")
+  document.getElementById("productGrid").innerHTML = currentFilter === "tabacaria" && !query
+    ? '<div class="tabacaria-info"><div class="tabacaria-mark">♨</div><h3>ÁREA DA TABACARIA</h3><p>Consulte a equipe sobre informações e disponibilidade pelo WhatsApp.</p><a href="https://wa.me/5521997384023?text=Ol%C3%A1%21%20Quero%20consultar%20a%20tabacaria." target="_blank" rel="noopener noreferrer">FALAR COM A EQUIPE NO WHATSAPP</a></div>'
+    : shown.length ? shown.map(productCard).join("")
     : '<div class="no-results">Nenhum produto encontrado. Tente outro termo ou categoria.</div>';
   document.getElementById("conveniencia").style.display = "none";
 
   const titles = {
-    acessorios:"Acessórios e Presentes",
+    tabacaria:"Tabacaria",
+    acessorios:"Outros itens",
     conveniencia:"Toda a Conveniência",
-    personalizados:"Personalizados",
-    canecas:"Canecas",
-    copos:"Copos térmicos",
-    garrafas:"Garrafas térmicas",
-    chaveiros:"Chaveiros",
     bandejas:"Bandejas decorativas",
     presentes:"Kits para presente",
     organizadores:"Porta-objetos",
@@ -431,7 +440,7 @@ function renderProducts(){
     all: query ? "Resultados da Busca" : "Todos os Produtos"
   };
 
-  document.getElementById("catalogTitle").textContent = titles[currentFilter] || "Acessórios e Presentes";
+  document.getElementById("catalogTitle").textContent = titles[currentFilter] || "Tabacaria";
   document.querySelectorAll(".filter").forEach(b =>
     b.classList.toggle("active", b.dataset.filter === currentFilter)
   );
@@ -452,7 +461,7 @@ function setSection(section){
 function goHome(){
   searchTerm = "";
   document.getElementById("searchInput").value = "";
-  currentFilter = "acessorios";
+  currentFilter = "tabacaria";
   renderProducts();
   document.getElementById("inicio").scrollIntoView({behavior:"smooth",block:"start"});
 }
