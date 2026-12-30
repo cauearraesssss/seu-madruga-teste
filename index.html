@@ -218,6 +218,12 @@ body,main,.page,.catalog,.sidebox,.cart-panel,.product-card,.product-photo,.draw
 </div>
 
 <header class="hero-banner" aria-label="Banca Seu Madruga">
+  <div class="hero-banner-shade" aria-hidden="true"></div>
+  <div class="hero-banner-content">
+    <p>SEJA BEM-VINDO À</p>
+    <h1>BANCA SEU MADRUGA</h1>
+    <span>TABACARIA &amp; CONVENIÊNCIA</span>
+  </div>
 </header>
 
 <nav class="navbar">
@@ -641,3 +647,64 @@ updateCart();
 </script>
 </body>
 </html>
+
+
+/* BANNER PRINCIPAL COM FOTO REAL DE BANCA */
+.hero-banner{
+  height:clamp(190px,22vw,310px)!important;
+  min-height:190px!important;
+  background-image:url("https://static.ifood-static.com.br/image/upload/t_medium/logosgde/4fda1e71-f163-41b9-b648-ca5c007f8e40/202109211018_eZpq_i.jpg")!important;
+  background-size:cover!important;
+  background-position:center 48%!important;
+  background-repeat:no-repeat!important;
+  position:relative!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  overflow:hidden!important;
+  border-bottom:1px solid #fff!important;
+}
+.hero-banner-shade{
+  position:absolute!important;
+  inset:0!important;
+  background:linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.43),rgba(0,0,0,.72))!important;
+}
+.hero-banner-content{
+  position:relative!important;
+  z-index:1!important;
+  width:min(1100px,92%)!important;
+  text-align:center!important;
+  color:#fff!important;
+  text-shadow:0 2px 12px #000!important;
+  padding:18px 12px!important;
+}
+.hero-banner-content p{
+  margin:0 0 7px!important;
+  font-size:clamp(10px,1.3vw,15px)!important;
+  font-weight:800!important;
+  letter-spacing:5px!important;
+}
+.hero-banner-content h1{
+  margin:0!important;
+  font-size:clamp(26px,5vw,58px)!important;
+  line-height:1.04!important;
+  font-weight:950!important;
+  letter-spacing:clamp(1px,.45vw,5px)!important;
+}
+.hero-banner-content span{
+  display:inline-block!important;
+  margin-top:12px!important;
+  padding:7px 13px!important;
+  border:1px solid #fff!important;
+  background:rgba(0,0,0,.42)!important;
+  color:#fff!important;
+  font-size:clamp(10px,1.5vw,16px)!important;
+  font-weight:850!important;
+  letter-spacing:clamp(1px,.35vw,4px)!important;
+}
+@media(max-width:520px){
+  .hero-banner{height:190px!important;min-height:190px!important;background-position:center!important}
+  .hero-banner-content p{letter-spacing:3px!important}
+  .hero-banner-content h1{font-size:clamp(25px,8vw,38px)!important}
+  .hero-banner-content span{letter-spacing:1.5px!important}
+}
