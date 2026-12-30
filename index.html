@@ -128,41 +128,53 @@ a{color:inherit;text-decoration:none}
 @media(max-width:760px){.sac-floating{right:12px;bottom:12px;padding:10px 13px}}
 
 
-/* Clean redesign */
-:root{--bg:#f4f6f4;--panel:#fff;--panel2:#f8faf8;--line:#e2e8e3;--white:#17211a;--muted:#68756c;--green:#168447;--gold:#b38a2e}
-body{background:var(--bg);color:var(--white)}
-.topline{background:#14251b;border:0;color:#dce9df}.topline .middle{color:#fff}.topline .right{color:#dce9df}
-.hero-banner{height:clamp(130px,13vw,190px);background-color:#17251c;background-size:cover}
-.hero-search{top:50%;transform:translateY(-50%)}
-.searchbox{background:#fff;border:1px solid #dce4dd;box-shadow:0 5px 18px #07180d22}.searchbox span{color:#526257}.searchbox input{color:#17211a}.searchbox input::placeholder{color:#89958c}
-.hero-cart{background:#fff;color:#17211a;border-color:#dce4dd}
-.navbar{background:#fff;border-bottom:1px solid #e2e8e3;box-shadow:0 3px 14px #14251b0b}
-.navlink{color:#526157;border-radius:7px}.navlink:hover,.navlink.active{background:#edf5ef;border-color:#d8e8dc;box-shadow:inset 0 -3px #168447;color:#145c32}
-.page{max-width:1440px;padding:18px 20px 0}.main-layout{grid-template-columns:220px minmax(0,1fr);gap:16px}
-.sidebox,.cart-panel,.catalog{background:#fff;border:1px solid #e1e8e2;border-radius:12px;box-shadow:0 5px 18px #14251b08}
-.side-title{border-bottom:1px solid #edf1ed;color:#1c2b21}.side-item{color:#526157;border-bottom-color:#f0f3f0;border-radius:5px}.side-item:hover{background:#f1f7f2;color:#145c32}
-.side-promo{background:#f4f8f4;border-color:#e3ebe4;border-radius:8px;color:#34463a}.side-promo .crown{color:#b38a2e}
-.tab-banner{border:1px solid #e1e8e2;border-radius:12px}.cart-panel{padding:14px}.cart-heading{border-color:#edf1ed}
-.cart-empty{background:#f7faf7;border:1px dashed #dce6de;border-radius:9px;color:#68756c}.cart-empty .bigcart{color:#9aa99d}.cart-empty strong{color:#24352a}
-.cart-total{border-color:#edf1ed}.checkout-button{background:#168447;border:1px solid #168447;color:#fff;text-shadow:none;border-radius:8px;box-shadow:none}
-.catalog{margin-top:16px;padding:14px}.catalog-head{padding:0 2px 12px}.catalog-head h2{font-size:22px;color:#1c2b21}.catalog-head small{color:#168447}
-.filters{gap:8px;margin-bottom:12px}.filter{background:#f5f8f5;border:1px solid #e0e8e1;color:#536258;border-radius:20px;padding:8px 14px}
-.filter.active,.filter:hover{background:#168447;color:#fff;border-color:#168447}
-.product-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.product-card{background:#fff;border:1px solid #e5ebe6;border-radius:10px;padding:10px;box-shadow:0 3px 12px #14251b08}
-.product-card:hover{transform:translateY(-3px);border-color:#a9c9b1;box-shadow:0 8px 20px #14251b12}
-.product-photo{height:140px;background:#f5f7f5;border-radius:7px}.product-name{color:#27362c;font-size:14px}.product-price{color:#176f3b;font-size:23px}
-.add-button{background:#f0f6f1;border:1px solid #cfe1d2;color:#176f3b;border-radius:7px}.add-button:hover{background:#168447;color:#fff;border-color:#168447}
-.no-results{border-color:#dce6de;color:#68756c;border-radius:8px}
-.footer{background:#14251b;border:0;color:#e6eee8;margin-top:18px}.footer-cell{border-color:#405448}.footer-cell small{color:#b8c9bc}
-.drawer{background:#fff;color:#17211a;border-color:#dce5dd}.drawer-head,.drawer-sum{border-color:#e4ebe5}.drawer-item{border-color:#edf1ed}.drawer-item small{color:#758178}
-.qty button{background:#f1f6f2;color:#1d5732;border-color:#d7e4d9;border-radius:5px}.close{color:#24352a}
-.modal-card{background:#fff;color:#17211a;border-color:#dce5dd;border-radius:12px}.modal-card p{color:#68756c!important}
-.field label{color:#536258}.field input,.field select,.field textarea{background:#f8faf8;color:#17211a;border-color:#dce5dd;border-radius:7px}
-.form-submit{background:#168447;color:#fff;border-radius:8px}.sac-floating{background:#168447;color:#fff;border-color:#168447;box-shadow:0 5px 18px #14251b24}
-@media(max-width:1450px){.product-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:1050px){.main-layout{grid-template-columns:190px minmax(0,1fr)}}
-@media(max-width:760px){.page{padding:10px 10px 0}.navbar{box-shadow:none}.sidebar{gap:8px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.product-card{padding:8px}.product-photo{height:128px}.catalog{padding:11px}.catalog-head h2{font-size:19px}.footer{padding:10px}}
+/* IDENTIDADE VISUAL — PRETO E BRANCO PUROS */
+:root{--bg:#000;--panel:#000;--panel2:#000;--line:#fff;--white:#fff;--muted:#fff;--green:#fff;--gold:#fff}
+html,body{background:#000!important;color:#fff!important}
+.topline{background:#000!important;color:#fff!important;border-bottom:1px solid #fff!important}
+.topline .middle,.topline .right,.topline b{color:#fff!important}
+.hero-banner{background-color:#000!important;border-bottom:1px solid #fff!important}
+.searchbox,.hero-cart{background:#000!important;color:#fff!important;border:1px solid #fff!important;box-shadow:none!important}
+.searchbox span,.searchbox input,.searchbox input::placeholder{color:#fff!important}
+.navbar{background:#000!important;border-bottom:1px solid #fff!important;box-shadow:none!important}
+.navlink{color:#fff!important;background:#000!important}
+.navlink:hover,.navlink.active{background:#fff!important;color:#000!important;border-color:#fff!important;box-shadow:none!important}
+.page{background:#000!important}
+.sidebox,.cart-panel,.catalog{background:#000!important;border:1px solid #fff!important;border-radius:0!important;box-shadow:none!important}
+.side-title,.cart-heading,.cart-total{color:#fff!important;border-color:#fff!important}
+.side-item{color:#fff!important;border-bottom:1px solid #fff!important}
+.side-item:hover{background:#fff!important;color:#000!important}
+.side-promo{background:#000!important;color:#fff!important;border:1px solid #fff!important;border-radius:0!important}
+.side-promo .crown{color:#fff!important}
+.tab-banner{border:1px solid #fff!important;border-radius:0!important}
+.cart-empty{background:#000!important;color:#fff!important;border:1px solid #fff!important;border-radius:0!important}
+.cart-empty .bigcart,.cart-empty strong{color:#fff!important}
+.checkout-button,.form-submit{background:#fff!important;color:#000!important;border:1px solid #fff!important;text-shadow:none!important;border-radius:0!important;box-shadow:none!important}
+.catalog-head h2,.catalog-head small{color:#fff!important}
+.filters{scrollbar-color:#fff #000}
+.filter{background:#000!important;color:#fff!important;border:1px solid #fff!important;border-radius:0!important}
+.filter.active,.filter:hover{background:#fff!important;color:#000!important;border-color:#fff!important}
+.product-card{background:#000!important;color:#fff!important;border:1px solid #fff!important;border-radius:0!important;box-shadow:none!important}
+.product-card:hover{transform:translateY(-2px);border-color:#fff!important;box-shadow:none!important}
+.product-photo{background:#000!important;border:1px solid #fff!important;border-radius:0!important}
+.product-name,.product-price{color:#fff!important}
+.add-button{background:#fff!important;color:#000!important;border:1px solid #fff!important;border-radius:0!important}
+.add-button:hover{background:#000!important;color:#fff!important}
+.no-results{background:#000!important;color:#fff!important;border:1px dashed #fff!important}
+.footer{background:#000!important;color:#fff!important;border-top:1px solid #fff!important}
+.footer-cell{border-color:#fff!important;color:#fff!important}
+.footer-cell small{color:#fff!important}
+.drawer{background:#000!important;color:#fff!important;border-left:1px solid #fff!important}
+.drawer-head,.drawer-sum,.drawer-item{border-color:#fff!important}
+.drawer-item small{color:#fff!important}
+.qty button,.close{background:#000!important;color:#fff!important;border:1px solid #fff!important}
+.modal{background:#000e!important}
+.modal-card{background:#000!important;color:#fff!important;border:1px solid #fff!important;border-radius:0!important}
+.modal-card p,.field label{color:#fff!important}
+.field input,.field select,.field textarea{background:#000!important;color:#fff!important;border:1px solid #fff!important;border-radius:0!important}
+.sac-floating{background:#fff!important;color:#000!important;border:1px solid #fff!important;box-shadow:none!important;border-radius:0!important}
+.toast{background:#fff!important;color:#000!important;border-radius:0!important}
+@media(max-width:760px){.navbar{box-shadow:none!important}.footer-cell{border-color:#fff!important}}
 
 </style>
 </head>
