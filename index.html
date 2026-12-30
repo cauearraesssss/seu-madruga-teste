@@ -218,10 +218,6 @@ body,main,.page,.catalog,.sidebox,.cart-panel,.product-card,.product-photo,.draw
 </div>
 
 <header class="hero-banner" aria-label="Banca Seu Madruga">
-  <div class="hero-search">
-    <label class="searchbox"><span>⌕</span><input id="heroSearchInput" type="search" placeholder="Buscar produtos..." aria-label="Buscar produtos"></label>
-    <button class="hero-cart" type="button" onclick="openDrawer()" aria-label="Abrir carrinho">🛒<span class="bubble" id="heroCartBubble">0</span></button>
-  </div>
 </header>
 
 <nav class="navbar">
@@ -601,13 +597,10 @@ function applySearch(value,source){
   searchTerm=value;
   currentFilter="all";
   const catalogInput=document.getElementById("searchInput");
-  const heroInput=document.getElementById("heroSearchInput");
-  if(source!=="catalog" && catalogInput) catalogInput.value=value;
-  if(source!=="hero" && heroInput) heroInput.value=value;
+  if(catalogInput) catalogInput.value=value;
   renderProducts();
 }
 document.getElementById("searchInput").addEventListener("input",e=>applySearch(e.target.value,"catalog"));
-document.getElementById("heroSearchInput").addEventListener("input",e=>applySearch(e.target.value,"hero"));
 
 document.getElementById("checkoutForm").addEventListener("submit",e=>{
   e.preventDefault();
