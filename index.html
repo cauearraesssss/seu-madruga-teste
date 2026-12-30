@@ -238,6 +238,7 @@ body{background:var(--bg);color:var(--white)}
       </div>
       <div class="filters" id="filters">
         <button class="filter active" data-filter="tabacaria" onclick="setFilter('tabacaria')">Tabacaria</button>
+        <button class="filter" data-filter="conveniencia" onclick="setFilter('conveniencia')">Conveniência</button>
         <button class="filter" data-filter="bebidas" onclick="setFilter('bebidas')">Bebidas</button>
         <button class="filter" data-filter="doces" onclick="setFilter('doces')">Doces</button>
         <button class="filter" data-filter="salgadinhos" onclick="setFilter('salgadinhos')">Salgadinhos</button>
@@ -356,6 +357,8 @@ function renderProducts(){
   let shown;
   if (query || currentFilter === "all") {
     shown = matchingProducts;
+  } else if (currentFilter === "conveniencia") {
+    shown = matchingProducts.filter(p => p.category !== "tabacaria");
   } else if (currentFilter === "tabacaria") {
     shown = matchingProducts.filter(p => p.category === "tabacaria");
   } else {
@@ -374,6 +377,7 @@ function renderProducts(){
 
   const titles = {
     tabacaria:"Destaques da Tabacaria",
+    conveniencia:"Toda a Conveniência",
     isqueiros:"Isqueiros",
     cinzeiros:"Cinzeiros",
     piteiras:"Piteiras",
@@ -421,7 +425,7 @@ function goHome(){
 function goConvenience(){
   searchTerm = "";
   document.getElementById("searchInput").value = "";
-  currentFilter = "bebidas";
+  currentFilter = "conveniencia";
   renderProducts();
   document.getElementById("tabacaria").scrollIntoView({behavior:"smooth",block:"start"});
 }
