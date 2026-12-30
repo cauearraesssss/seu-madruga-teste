@@ -217,15 +217,16 @@ body,main,.page,.catalog,.sidebox,.cart-panel,.product-card,.product-photo,.draw
 <div class="main-layout">
   <aside class="sidebar">
     <div class="sidebox">
-      <div class="side-title"><span class="ico">🚬</span> TABACARIA</div>
+      <div class="side-title"><span class="ico">♛</span> ACESSÓRIOS & PRESENTES</div>
       <div class="side-list">
-        <button class="side-item" onclick="setFilter('isqueiros')"><span class="em">🔥</span> Isqueiros <span class="arrow">›</span></button>
-        <button class="side-item" onclick="setFilter('cinzeiros')"><span class="em">🖤</span> Cinzeiros <span class="arrow">›</span></button>
-        <button class="side-item" onclick="setFilter('piteiras')"><span class="em">🥢</span> Piteiras <span class="arrow">›</span></button>
-        <button class="side-item" onclick="setFilter('dichavadores')"><span class="em">⚙️</span> Dichavadores <span class="arrow">›</span></button>
-        <button class="side-item" onclick="setFilter('seda-filtros')"><span class="em">📦</span> Seda e Filtros <span class="arrow">›</span></button>
-        <button class="side-item" onclick="setFilter('bandejas')"><span class="em">▱</span> Bandejas <span class="arrow">›</span></button>
-        <button class="side-item" onclick="setFilter('tabacaria')"><span class="em">☷</span> Outros Acessórios <span class="arrow">›</span></button>
+        <button class="side-item" onclick="setFilter('personalizados')"><span class="em">✍️</span> Personalizados <span class="arrow">›</span></button>
+        <button class="side-item" onclick="setFilter('canecas')"><span class="em">☕</span> Canecas <span class="arrow">›</span></button>
+        <button class="side-item" onclick="setFilter('copos')"><span class="em">🥤</span> Copos térmicos <span class="arrow">›</span></button>
+        <button class="side-item" onclick="setFilter('garrafas')"><span class="em">🍶</span> Garrafas térmicas <span class="arrow">›</span></button>
+        <button class="side-item" onclick="setFilter('chaveiros')"><span class="em">🔑</span> Chaveiros <span class="arrow">›</span></button>
+        <button class="side-item" onclick="setFilter('bandejas')"><span class="em">▱</span> Bandejas decorativas <span class="arrow">›</span></button>
+        <button class="side-item" onclick="setFilter('presentes')"><span class="em">🎁</span> Kits para presente <span class="arrow">›</span></button>
+        <button class="side-item" onclick="setFilter('organizadores')"><span class="em">▣</span> Porta-objetos <span class="arrow">›</span></button>
       </div>
       <div class="side-promo"><span class="crown">♛</span><span>Qualidade<br>e preço justo!</span></div>
     </div>
@@ -261,7 +262,7 @@ body,main,.page,.catalog,.sidebox,.cart-panel,.product-card,.product-photo,.draw
         <button class="catalog-cart" onclick="openDrawer()" aria-label="Abrir carrinho">🛒 <span id="cartBubble">0</span> Carrinho</button>
       </div>
       <div class="catalog-head">
-        <h2><span>♨</span> <span id="catalogTitle">Destaques da Tabacaria</span></h2>
+        <h2><span>♨</span> <span id="catalogTitle">Acessórios e Presentes</span></h2>
         <label style="display:flex;align-items:center;gap:7px;font-size:12px;color:#ffffff">Ordenar <select id="sortSelect" aria-label="Ordenar produtos" style="border:1px solid #dce5dd;background:#000000;color:#ffffff;border-radius:7px;padding:7px"><option value="featured">Recomendados</option><option value="price-asc">Menor preço</option><option value="price-desc">Maior preço</option><option value="name">Nome A–Z</option></select></label>
       </div>
       <div class="filters" id="filters">
@@ -331,12 +332,14 @@ body,main,.page,.catalog,.sidebox,.cart-panel,.product-card,.product-photo,.draw
 const WHATSAPP_NUMBER = "5521997384023";
 
 const products = [
-  {id:1,name:"Isqueiro BIC Maxi Original",category:"tabacaria",sub:"isqueiros",price:5.99,image:"isqueiro-bic.jpg"},
-  {id:2,name:"Isqueiro Maçarico Turbo Recarregável",category:"tabacaria",sub:"isqueiros",price:24.99,image:"macarico.jpg"},
-  {id:3,name:"Cinzeiro Decorativo Preto",category:"tabacaria",sub:"cinzeiros",price:14.99,image:"cinzeiro.jpg"},
-  {id:4,name:"Dichavador de Metal",category:"tabacaria",sub:"dichavadores",price:19.99,image:"dichavador.jpg"},
-  {id:5,name:"Bandeja de Metal",category:"tabacaria",sub:"bandejas",price:29.99,image:"bandeja.jpg"},
-  {id:6,name:"Piteira de Vidro",category:"tabacaria",sub:"piteiras",price:12.99,image:"piteira.jpg"},
+  {id:1,name:"Cinzeiro Decorativo Personalizado",category:"tabacaria",sub:"personalizados",price:39.99,image:"cinzeiro.jpg"},
+  {id:2,name:"Caneca Personalizada",category:"tabacaria",sub:"canecas",price:29.99,image:"https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=700&auto=format&fit=crop"},
+  {id:3,name:"Copo Térmico",category:"tabacaria",sub:"copos",price:39.99,image:"https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=700&auto=format&fit=crop"},
+  {id:4,name:"Chaveiro Personalizado",category:"tabacaria",sub:"chaveiros",price:12.99,image:"https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=700&auto=format&fit=crop"},
+  {id:5,name:"Bandeja Decorativa Personalizada",category:"tabacaria",sub:"bandejas",price:34.99,image:"bandeja.jpg"},
+  {id:6,name:"Kit Presente Personalizado",category:"tabacaria",sub:"presentes",price:59.99,image:"https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=700&auto=format&fit=crop"},
+  {id:27,name:"Garrafa Térmica",category:"tabacaria",sub:"garrafas",price:49.99,image:"https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=700&auto=format&fit=crop"},
+  {id:28,name:"Porta-Objetos Decorativo",category:"tabacaria",sub:"organizadores",price:24.99,image:"https://images.unsplash.com/photo-1603006905003-be475563bc59?w=700&auto=format&fit=crop"},
   {id:7,name:"Coca-Cola Original Lata 350ml",category:"bebidas",sub:"bebidas",price:5.99,image:"https://santaluzia.vtexassets.com/arquivos/ids/997380/556297.jpg?v=638525861586730000"},
   {id:8,name:"Guaraná Antarctica Lata 350ml",category:"bebidas",sub:"bebidas",price:5.99,image:"https://choppbrahmaexpress.vtexassets.com/arquivos/ids/158480-800-800?aspect=true&height=800&v=638854247184600000&width=800"},
   {id:9,name:"Água Mineral Crystal 500ml",category:"bebidas",sub:"bebidas",price:3.99,image:"https://superirmao.com.br/storage/uploads/5XLhwdFwwwRxKtA4MIhGnZtK1jLbfQ5CjPzBG7zx.jpeg"},
@@ -406,12 +409,14 @@ function renderProducts(){
   const titles = {
     tabacaria:"Destaques da Tabacaria",
     conveniencia:"Toda a Conveniência",
-    isqueiros:"Isqueiros",
-    cinzeiros:"Cinzeiros",
-    piteiras:"Piteiras",
-    dichavadores:"Dichavadores",
-    "seda-filtros":"Sedas e Filtros",
-    bandejas:"Bandejas",
+    personalizados:"Personalizados",
+    canecas:"Canecas",
+    copos:"Copos térmicos",
+    garrafas:"Garrafas térmicas",
+    chaveiros:"Chaveiros",
+    bandejas:"Bandejas decorativas",
+    presentes:"Kits para presente",
+    organizadores:"Porta-objetos",
     doces:"Doces e Chocolates",
     salgadinhos:"Salgadinhos",
     biscoitos:"Biscoitos",
