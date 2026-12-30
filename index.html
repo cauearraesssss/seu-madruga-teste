@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Roboto+Condensed:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
-:root{--bg:#080808;--panel:#111;--panel2:#171717;--line:#373737;--white:#f4f4f1;--muted:#aaa;--green:#19c95b;--gold:#d6b449}
+:root{--bg:#080808;--panel:#111;--panel2:#171717;--line:#373737;--white:#f4f4f1;--muted:#aaa;--green:#ffffff;--gold:#d6b449}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:#080808;color:var(--white);font-family:"Roboto Condensed",Arial,sans-serif}
@@ -59,7 +59,7 @@ a{color:inherit;text-decoration:none}
 .cart-empty strong{color:#eee;font-size:14px;margin:8px 0 4px}
 .cart-empty small{font-size:12px;line-height:1.4}
 .cart-total{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #333;padding:9px 0;font-size:14px;font-weight:900}
-.checkout-button{width:100%;border:1px solid #63e88a;background:linear-gradient(#20d861,#079c3b);color:#fff;text-shadow:0 1px 2px #075c24;border-radius:5px;padding:12px 8px;font-size:14px;font-weight:900;box-shadow:0 2px 8px #0008}
+.checkout-button{width:100%;border:1px solid #ffffff;background:linear-gradient(#ffffff,#ffffff);color:#fff;text-shadow:0 1px 2px #000000;border-radius:5px;padding:12px 8px;font-size:14px;font-weight:900;box-shadow:0 2px 8px #0008}
 .checkout-button:hover{filter:brightness(1.1)}
 .catalog{margin-top:9px;border:1px solid #393939;border-radius:8px;background:#0b0b0b;padding:8px 10px 10px}
 .catalog-head{display:flex;align-items:center;justify-content:space-between;padding:0 4px 8px}
@@ -110,7 +110,7 @@ a{color:inherit;text-decoration:none}
 .field.full{grid-column:1/-1}
 .field label{font-size:10px;color:#bbb;font-weight:900;text-transform:uppercase}
 .field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid #444;background:#090909;color:#fff;border-radius:3px}
-.form-submit{width:100%;margin-top:16px;padding:14px;background:#19c95b;color:#06150a;border:0;border-radius:4px;font-weight:900}
+.form-submit{width:100%;margin-top:16px;padding:14px;background:#ffffff;color:#000000;border:0;border-radius:4px;font-weight:900}
 .toast{position:fixed;z-index:100;bottom:20px;left:50%;transform:translate(-50%,20px);background:#eee;color:#111;padding:11px 17px;border-radius:3px;font-size:12px;font-weight:900;opacity:0;transition:.2s;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:1450px){.product-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.product-photo{height:130px}}
@@ -123,7 +123,7 @@ a{color:inherit;text-decoration:none}
 .sac-footer{color:inherit;text-decoration:none;cursor:pointer}
 .sac-footer:hover{color:#fff;background:#1d1d1d}
 
-.sac-floating{position:fixed;right:18px;bottom:18px;z-index:55;display:flex;align-items:center;gap:8px;padding:11px 15px;border-radius:28px;background:#19c95b;color:#06150a;font-size:12px;font-weight:900;box-shadow:0 4px 18px #0009;border:1px solid #6ce993}
+.sac-floating{position:fixed;right:18px;bottom:18px;z-index:55;display:flex;align-items:center;gap:8px;padding:11px 15px;border-radius:28px;background:#ffffff;color:#000000;font-size:12px;font-weight:900;box-shadow:0 4px 18px #0009;border:1px solid #ffffff}
 .sac-floating:hover{filter:brightness(1.08);transform:translateY(-2px)}
 @media(max-width:760px){.sac-floating{right:12px;bottom:12px;padding:10px 13px}}
 
@@ -176,6 +176,12 @@ html,body{background:#000!important;color:#fff!important}
 .toast{background:#fff!important;color:#000!important;border-radius:0!important}
 @media(max-width:760px){.navbar{box-shadow:none!important}.footer-cell{border-color:#fff!important}}
 
+
+/* GARANTIA MONOCROMÁTICA: sem qualquer acento verde */
+:root{color-scheme:dark!important;--bg:#000!important;--panel:#000!important;--panel2:#000!important;--line:#fff!important;--white:#fff!important;--muted:#fff!important;--green:#fff!important;--gold:#fff!important}
+body,main,.page,.catalog,.sidebox,.cart-panel,.product-card,.product-photo,.drawer,.modal-card,.navbar,.footer,.topline{background-color:#000!important;color:#fff!important}
+.checkout-button,.form-submit,.sac-floating,.filter.active,.filter:hover,.navlink.active,.navlink:hover,.add-button{background:#fff!important;color:#000!important;border-color:#fff!important}
+.product-name,.product-price,.catalog-head h2,.side-title,.side-item,.footer,.footer-cell,.footer-cell small{color:#fff!important}
 </style>
 </head>
 
@@ -246,7 +252,7 @@ html,body{background:#000!important;color:#fff!important}
     <section class="catalog" id="tabacaria">
       <div class="catalog-head">
         <h2><span>♨</span> <span id="catalogTitle">Destaques da Tabacaria</span></h2>
-        <label style="display:flex;align-items:center;gap:7px;font-size:12px;color:#68756c">Ordenar <select id="sortSelect" aria-label="Ordenar produtos" style="border:1px solid #dce5dd;background:#f8faf8;color:#27362c;border-radius:7px;padding:7px"><option value="featured">Recomendados</option><option value="price-asc">Menor preço</option><option value="price-desc">Maior preço</option><option value="name">Nome A–Z</option></select></label>
+        <label style="display:flex;align-items:center;gap:7px;font-size:12px;color:#ffffff">Ordenar <select id="sortSelect" aria-label="Ordenar produtos" style="border:1px solid #dce5dd;background:#000000;color:#ffffff;border-radius:7px;padding:7px"><option value="featured">Recomendados</option><option value="price-asc">Menor preço</option><option value="price-desc">Maior preço</option><option value="name">Nome A–Z</option></select></label>
       </div>
       <div class="filters" id="filters">
         <button class="filter active" data-filter="tabacaria" onclick="setFilter('tabacaria')">Tabacaria</button>
