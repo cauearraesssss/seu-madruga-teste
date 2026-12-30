@@ -177,6 +177,17 @@ html,body{background:#000!important;color:#fff!important}
 @media(max-width:760px){.navbar{box-shadow:none!important}.footer-cell{border-color:#fff!important}}
 
 
+
+/* BARRA DE BUSCA E CARRINHO NO CATÁLOGO — FORA DO BANNER */
+.catalog-tools{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:0 2px}
+.catalog-search{height:42px;display:flex;align-items:center;gap:10px;flex:1;max-width:520px;padding:0 13px;border:1px solid #fff;background:#000}
+.catalog-search span{font-size:22px;color:#fff}
+.catalog-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#fff;font-size:14px}
+.catalog-search input::placeholder{color:#fff}
+.catalog-cart{height:42px;padding:0 16px;border:1px solid #fff;background:#fff;color:#000;font-weight:900;white-space:nowrap}
+.catalog-cart span{display:inline-grid;place-items:center;min-width:20px;height:20px;margin:0 4px;border:1px solid #000;border-radius:50%;font-size:11px}
+@media(max-width:520px){.catalog-tools{gap:7px}.catalog-search{height:40px}.catalog-search input{font-size:12px}.catalog-cart{height:40px;padding:0 9px;font-size:12px}}
+
 /* GARANTIA MONOCROMÁTICA: sem qualquer acento verde */
 :root{color-scheme:dark!important;--bg:#000!important;--panel:#000!important;--panel2:#000!important;--line:#fff!important;--white:#fff!important;--muted:#fff!important;--green:#fff!important;--gold:#fff!important}
 body,main,.page,.catalog,.sidebox,.cart-panel,.product-card,.product-photo,.drawer,.modal-card,.navbar,.footer,.topline{background-color:#000!important;color:#fff!important}
@@ -192,12 +203,7 @@ body,main,.page,.catalog,.sidebox,.cart-panel,.product-card,.product-photo,.draw
   <div class="right"><span>🚚 Entrega Rápida</span><span>◈ Compra segura</span><a href="https://wa.me/5521997384023?text=Ol%C3%A1%21%20Preciso%20de%20ajuda%20com%20a%20Banca%20Seu%20Madruga." target="_blank" rel="noopener noreferrer">🎧 SAC</a></div>
 </div>
 
-<header class="hero-banner" aria-label="Banca Seu Madruga">
-  <div class="hero-search">
-    <label class="searchbox"><span>⌕</span><input id="searchInput" type="search" placeholder="Buscar produtos..." aria-label="Buscar produtos"></label>
-    <button class="hero-cart" onclick="openDrawer()" aria-label="Abrir carrinho">🛒<span class="bubble" id="cartBubble">0</span></button>
-  </div>
-</header>
+<header class="hero-banner" aria-label="Banca Seu Madruga"></header>
 
 <nav class="navbar">
   <a class="navlink active" href="#inicio" onclick="goHome()"><span class="ico">⌂</span> Início</a>
@@ -250,6 +256,10 @@ body,main,.page,.catalog,.sidebox,.cart-panel,.product-card,.product-photo,.draw
     </div>
 
     <section class="catalog" id="tabacaria">
+      <div class="catalog-tools">
+        <label class="catalog-search"><span>⌕</span><input id="searchInput" type="search" placeholder="Buscar produto no catálogo..." aria-label="Buscar produtos"></label>
+        <button class="catalog-cart" onclick="openDrawer()" aria-label="Abrir carrinho">🛒 <span id="cartBubble">0</span> Carrinho</button>
+      </div>
       <div class="catalog-head">
         <h2><span>♨</span> <span id="catalogTitle">Destaques da Tabacaria</span></h2>
         <label style="display:flex;align-items:center;gap:7px;font-size:12px;color:#ffffff">Ordenar <select id="sortSelect" aria-label="Ordenar produtos" style="border:1px solid #dce5dd;background:#000000;color:#ffffff;border-radius:7px;padding:7px"><option value="featured">Recomendados</option><option value="price-asc">Menor preço</option><option value="price-desc">Maior preço</option><option value="name">Nome A–Z</option></select></label>
