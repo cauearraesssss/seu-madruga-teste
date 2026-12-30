@@ -207,6 +207,33 @@ body,main,.page,.catalog,.sidebox,.cart-panel,.product-card,.product-photo,.draw
 .tabacaria-info a{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;background:#fff;color:#080808;border-radius:6px;font-weight:800;font-size:13px;letter-spacing:.5px}
 .tabacaria-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .tabacaria-actions button{padding:13px 20px;background:#080808;color:#fff;border:1px solid #fff;border-radius:6px;font-weight:800;font-size:13px;letter-spacing:.5px}
+
+/* AJUSTES VISUAIS: menos contornos, sem apagar a separação entre áreas */
+.sidebox,.cart-panel,.catalog{border:1px solid #292929!important;border-radius:8px!important}
+.side-title,.cart-heading,.cart-total{border-color:#292929!important}
+.side-item{border-bottom:1px solid #202020!important}
+.side-promo{border:1px solid #333!important;border-radius:7px!important}
+.tab-banner{
+  border:1px solid #303030!important;border-radius:10px!important;
+  background-image:url("seu-madruga-graffiti.jpg")!important;
+  background-size:cover!important;background-position:center!important;
+  background-repeat:no-repeat!important;
+}
+.tab-banner span,.tab-banner small{display:none!important}
+.cart-empty{border:1px solid #242424!important;border-radius:8px!important}
+.catalog{padding:12px 12px 14px!important}
+.filter{border:1px solid #303030!important;border-radius:18px!important}
+.filter.active,.filter:hover{border-color:#fff!important}
+.product-card{border:1px solid #222!important;border-radius:10px!important;padding:8px!important}
+.product-card:hover{border-color:#555!important}
+.product-photo{border:0!important;border-radius:7px!important;background:#101010!important}
+.add-button{border:0!important;border-radius:6px!important}
+.footer{border-top:1px solid #292929!important}
+.footer-cell{border-color:#292929!important}
+.catalog-search{border:1px solid #333!important;border-radius:22px!important}
+.catalog-cart{border:1px solid #fff!important;border-radius:22px!important}
+@media(max-width:760px){.tab-banner{background-position:center!important}}
+
 </style>
 </head>
 
@@ -259,6 +286,7 @@ body,main,.page,.catalog,.sidebox,.cart-panel,.product-card,.product-photo,.draw
       <div class="side-list">
         <button class="side-item" onclick="setFilter('bebidas')"><span class="em">🥤</span> Bebidas <span class="arrow">›</span></button>
         <button class="side-item" onclick="setFilter('doces')"><span class="em">🍬</span> Doces e Chocolates <span class="arrow">›</span></button>
+        <button class="side-item" onclick="setFilter('chicletes-balas')"><span class="em">🍭</span> Chicletes e Balas <span class="arrow">›</span></button>
         <button class="side-item" onclick="setFilter('salgadinhos')"><span class="em">🍿</span> Salgadinhos <span class="arrow">›</span></button>
         <button class="side-item" onclick="setFilter('biscoitos')"><span class="em">🍪</span> Biscoitos <span class="arrow">›</span></button>
 
@@ -295,6 +323,7 @@ body,main,.page,.catalog,.sidebox,.cart-panel,.product-card,.product-photo,.draw
         <button class="filter" data-filter="conveniencia" onclick="setFilter('conveniencia')">Conveniência</button>
         <button class="filter" data-filter="bebidas" onclick="setFilter('bebidas')">Bebidas</button>
         <button class="filter" data-filter="doces" onclick="setFilter('doces')">Doces</button>
+        <button class="filter" data-filter="chicletes-balas" onclick="setFilter('chicletes-balas')">Chicletes e Balas</button>
         <button class="filter" data-filter="salgadinhos" onclick="setFilter('salgadinhos')">Salgadinhos</button>
 
         <button class="filter" data-filter="all" onclick="setFilter('all')">Todos</button>
@@ -367,6 +396,11 @@ const products = [
   {id:15,name:"M&M's Tubo 30g",category:"doces",sub:"chocolates",price:6.99,image:"https://superangeloni.vtexassets.com/arquivos/ids/276864/1995057.jpg?v=638736696973570000"},
   {id:16,name:"Bombom Sonho de Valsa 20g",category:"doces",sub:"bombons",price:2.99,image:"https://www.extramercado.com.br/img/uploads/1/619/33298619.png"},
   {id:17,name:"Trento Chocolate 32g",category:"doces",sub:"chocolates",price:4.99,image:"https://carrefourbrfood.vtexassets.com/arquivos/ids/68961361/choc-peccin-trento-trad-32g-1.jpg?v=637952271200830000"},
+  {id:29,name:"Trident Hortelã 8g",category:"chicletes-balas",sub:"chicletes",price:3.99,image:"https://carrefourbrfood.vtexassets.com/arquivos/ids/133942851/chiclete-trident-hortela-sem-acucar-8g---embalagem-com-5-unid.jpg?v=638348835938500000"},
+  {id:30,name:"Trident Tutti-Frutti 25,2g",category:"chicletes-balas",sub:"chicletes",price:7.99,image:"https://www.redesuperbom.com.br/uploads/produtos/59494_barcelos_gomas-de-mascar_chiclete-14s-trident-25-2g-tutti-frutti.jpg"},
+  {id:31,name:"Halls Mentol 28g",category:"chicletes-balas",sub:"balas",price:3.99,image:"https://bemol.vtexassets.com/arquivos/ids/266422-800-800?aspect=true&height=800&v=639039976172300000&width=800"},
+  {id:32,name:"Fini Ursinhos 80g",category:"chicletes-balas",sub:"balas",price:9.99,image:"https://www.finistore.com.br/on/demandware.static/-/Sites-fini-master-catalog/default/dw48c32f81/1000x1000_AF_G1_URSINHOS_80G.jpg"},
+  {id:33,name:"Fini Frutiê 70g",category:"chicletes-balas",sub:"balas",price:9.99,image:"https://drogariacatarinense.vtexassets.com/arquivos/ids/203316/739626.jpg?v=638368730383330000"},
   {id:18,name:"Doritos Queijo Nacho 37g",category:"salgadinhos",sub:"salgadinhos",price:5.99,image:"https://down-br.img.susercontent.com/file/br-11134207-81zum-mkmp9ujan2tf86"},
   {id:19,name:"Cheetos Onda Requeijão 45g",category:"salgadinhos",sub:"salgadinhos",price:5.99,image:"https://cdn.awsli.com.br/2500x2500/2145/2145192/produto/387458501/49e68c9211c4cc64c317d8a4c23b39ff-z34tgxzcnd.jpg"},
   {id:20,name:"Ruffles Original 68g",category:"salgadinhos",sub:"salgadinhos",price:13.99,image:"https://mercantilatacado.vtexassets.com/arquivos/ids/191056/66914a54824a588d9d72f3b0.jpg?v=638563945848000000"},
@@ -460,6 +494,9 @@ function renderProducts(){
     isotonicos:"Isotônicos",
     chocolates:"Chocolates",
     bombons:"Bombons",
+    "chicletes-balas":"Chicletes e Balas",
+    chicletes:"Chicletes",
+    balas:"Balas",
     all: query ? "Resultados da Busca" : "Todos os Produtos"
   };
 
