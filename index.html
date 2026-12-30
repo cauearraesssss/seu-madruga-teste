@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="Banca Seu Madruga — conveniência e acessórios. Faça seu pedido pelo WhatsApp.">
+<title>Banca Seu Madruga | Tabacaria & Conveniência</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Roboto+Condensed:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080808;--panel:#111;--panel2:#171717;--line:#373737;--white:#f4f4f1;--muted:#aaa;--green:#19c95b;--gold:#d6b449}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#080808;color:var(--white);font-family:"Roboto Condensed",Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.topline{height:38px;background:#050505;border-bottom:1px solid #333;color:#ddd;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-size:12px;font-weight:700;letter-spacing:.2px}
+.topline .middle{font-family:"Barlow Condensed";font-size:17px;letter-spacing:1.2px;color:#ddd}
+.topline .right{display:flex;gap:22px;color:#bbb}
+.topline b{color:#fff}
+.hero-banner{height:clamp(150px,14vw,226px);min-height:150px;background-image:url("assets/banner-principal.jpg");background-size:100% 100%;background-position:center;position:relative;border-bottom:1px solid #444}
+.hero-search{position:absolute;right:5.2%;top:31%;display:flex;gap:10px;align-items:center}
+.searchbox{height:50px;width:300px;border:1px solid #444;border-radius:28px;background:rgba(8,8,8,.95);display:flex;align-items:center;padding:0 17px;gap:10px;box-shadow:0 3px 15px #0009}
+.searchbox span{font-size:22px;color:#ddd}
+.searchbox input{width:100%;border:0;outline:0;background:transparent;color:white;font-size:14px}
+.searchbox input::placeholder{color:#bbb}
+.hero-cart{width:54px;height:54px;border-radius:50%;border:1px solid #555;background:#080808;color:#fff;font-size:24px;position:relative}
+.hero-cart .bubble{position:absolute;right:-2px;top:-4px;background:#d71920;color:white;font-size:11px;font-weight:900;border-radius:50%;min-width:21px;height:21px;display:grid;place-items:center}
+.navbar{height:56px;background:linear-gradient(#151515,#080808);border-bottom:1px solid #414141;display:flex;align-items:center;padding:0 17px;gap:14px;position:sticky;top:0;z-index:30}
+.navlink{height:43px;display:flex;align-items:center;gap:10px;padding:0 24px;color:#ddd;font-size:16px;font-weight:800;border:1px solid transparent;border-radius:4px}
+.navlink .ico{font-size:20px}
+.navlink:hover,.navlink.active{background:linear-gradient(#272727,#151515);border-color:#555;box-shadow:inset 0 -3px #ddd;color:#fff}
+.page{max-width:1700px;margin:0 auto;padding:8px 16px 0}
+.main-layout{display:grid;grid-template-columns:224px minmax(0,1fr);gap:10px}
+.sidebar{display:flex;flex-direction:column;gap:10px}
+.sidebox{border:1px solid #444;background:linear-gradient(145deg,#141414,#080808);border-radius:8px;overflow:hidden;box-shadow:0 2px 10px #0008}
+.side-title{height:45px;display:flex;align-items:center;gap:10px;padding:0 14px;border-bottom:1px solid #393939;font-size:17px;font-weight:900}
+.side-title .ico{font-size:20px}
+.side-list{padding:5px 10px 8px}
+.side-item{width:100%;display:flex;align-items:center;gap:9px;padding:6px 3px;background:none;border:0;border-bottom:1px solid #252525;text-align:left;color:#ddd;font-size:13px;font-weight:600}
+.side-item:last-child{border-bottom:0}
+.side-item:hover{color:#fff;background:#222}
+.side-item .em{width:19px;text-align:center;font-size:14px}
+.side-item .arrow{margin-left:auto;color:#777}
+.side-split{height:1px;background:#444;margin:4px 0}
+.side-promo{margin:0 10px 10px;padding:9px 7px;border:1px solid #555;border-radius:6px;display:flex;align-items:center;gap:8px;background:linear-gradient(110deg,#1b1b1b,#080808);font-family:"Barlow Condensed";font-size:18px;line-height:1.05;font-style:italic;text-transform:uppercase}
+.side-promo .crown{font-size:27px;color:var(--gold)}
+.main-content{min-width:0}
+.top-showcase{display:grid;grid-template-columns:minmax(0,1fr) 254px;gap:10px;align-items:stretch}
+.tab-banner{height:245px;border:1px solid #4a4a4a;border-radius:8px;overflow:hidden;background-image:url("assets/banner-tabacaria.jpg");background-size:100% 100%;background-position:center}
+.cart-panel{border:1px solid #444;border-radius:8px;background:linear-gradient(145deg,#141414,#080808);padding:10px 12px;min-height:245px;display:flex;flex-direction:column;box-shadow:0 2px 10px #0008}
+.cart-heading{display:flex;align-items:center;gap:9px;border-bottom:1px solid #444;padding:2px 0 10px;font-size:17px;font-weight:900}
+.cart-empty{flex:1;margin:12px 0;background:#101010;border:1px solid #222;border-radius:7px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;color:#aaa;min-height:120px}
+.cart-empty .bigcart{font-size:48px;color:#555;line-height:1}
+.cart-empty strong{color:#eee;font-size:14px;margin:8px 0 4px}
+.cart-empty small{font-size:12px;line-height:1.4}
+.cart-total{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #333;padding:9px 0;font-size:14px;font-weight:900}
+.checkout-button{width:100%;border:1px solid #63e88a;background:linear-gradient(#20d861,#079c3b);color:#fff;text-shadow:0 1px 2px #075c24;border-radius:5px;padding:12px 8px;font-size:14px;font-weight:900;box-shadow:0 2px 8px #0008}
+.checkout-button:hover{filter:brightness(1.1)}
+.catalog{margin-top:9px;border:1px solid #393939;border-radius:8px;background:#0b0b0b;padding:8px 10px 10px}
+.catalog-head{display:flex;align-items:center;justify-content:space-between;padding:0 4px 8px}
+.catalog-head h2{font-size:19px;font-weight:900;margin:0;display:flex;align-items:center;gap:9px}
+.catalog-head h2 span{font-size:20px}
+.catalog-head small{color:#ddd;text-decoration:underline;font-size:12px;cursor:pointer}
+.catalog-head .subheading{font-size:10px;color:#888;display:none}
+.filters{display:flex;gap:7px;overflow-x:auto;margin:0 0 10px;padding:0 1px 2px}
+.filter{flex:0 0 auto;padding:7px 12px;border:1px solid #444;border-radius:4px;background:#171717;color:#bbb;font-size:11px;font-weight:900;text-transform:uppercase}
+.filter.active,.filter:hover{background:#eee;color:#111;border-color:#eee}
+.product-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
+.product-card{min-width:0;background:linear-gradient(155deg,#171717,#090909);border:1px solid #3b3b3b;border-radius:8px;padding:8px 8px 9px;display:flex;flex-direction:column;box-shadow:0 3px 9px #0009;transition:transform .18s,border-color .18s}
+.product-card:hover{transform:translateY(-3px);border-color:#777}
+.product-photo{height:116px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse,#262626,#0d0d0d 72%);border-radius:5px}
+.product-photo img{width:100%;height:100%;object-fit:contain;display:block}
+.product-name{font-size:13px;font-weight:800;text-align:center;line-height:1.18;min-height:34px;margin:8px 0 4px}
+.product-price{font-family:"Barlow Condensed";font-size:22px;font-weight:900;text-align:center;margin:0 0 7px}
+.add-button{width:100%;display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid #666;border-radius:5px;background:linear-gradient(#3a3a3a,#202020);color:#fff;padding:8px 4px;font-size:11px;font-weight:900;text-transform:uppercase}
+.add-button:hover{background:linear-gradient(#eee,#cfcfcf);color:#111}
+.no-results{grid-column:1/-1;padding:40px;text-align:center;border:1px dashed #444;color:#999}
+.footer{margin-top:9px;background:linear-gradient(90deg,#080808,#151515,#080808);border-top:1px solid #555;padding:15px 20px;color:#ddd}
+.footer-row{max-width:1700px;margin:auto;display:grid;grid-template-columns:1fr 1.2fr 1.5fr 1.3fr 1.4fr;align-items:center}
+.footer-cell{display:flex;align-items:center;justify-content:center;gap:12px;min-height:48px;border-right:1px solid #555;padding:0 14px;font-size:13px;font-weight:700}
+.footer-cell:first-child{justify-content:flex-start}
+.footer-cell:last-child{border:0;font-family:"Barlow Condensed";font-size:22px;font-style:italic;text-align:center}
+.footer-cell .ficon{font-size:28px}
+.footer-cell small{display:block;color:#aaa;font-size:11px;font-weight:500;margin-top:2px}
+.drawer-backdrop{display:none;position:fixed;inset:0;background:#000a;z-index:60}
+.drawer{position:fixed;z-index:70;right:0;top:0;height:100vh;width:min(430px,100%);background:#111;border-left:1px solid #555;box-shadow:-10px 0 40px #000b;transform:translateX(105%);transition:.25s;padding:20px;display:flex;flex-direction:column}
+.drawer.open{transform:translateX(0)}
+.drawer-backdrop.show{display:block}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #444;padding-bottom:12px}
+.drawer-head h2{font:900 30px "Barlow Condensed";margin:0}
+.close{border:0;background:transparent;color:#fff;font-size:28px}
+.drawer-items{flex:1;overflow:auto;padding:10px 0}
+.drawer-item{display:grid;grid-template-columns:1fr auto;gap:8px;padding:13px 0;border-bottom:1px solid #292929;font-size:13px}
+.drawer-item small{display:block;color:#999;margin-top:4px}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:25px;height:25px;border:1px solid #555;background:#222;color:#fff}
+.drawer-sum{display:flex;justify-content:space-between;border-top:1px solid #444;padding:14px 0;font-weight:900}
+.modal{display:none;position:fixed;inset:0;z-index:90;background:#000c;align-items:center;justify-content:center;padding:16px}
+.modal.show{display:flex}
+.modal-card{width:min(560px,100%);max-height:94vh;overflow:auto;background:#171717;border:1px solid #555;border-radius:7px;padding:22px}
+.modal-head{display:flex;align-items:center;justify-content:space-between}
+.modal-head h2{font:900 30px "Barlow Condensed";margin:0}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-size:10px;color:#bbb;font-weight:900;text-transform:uppercase}
+.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid #444;background:#090909;color:#fff;border-radius:3px}
+.form-submit{width:100%;margin-top:16px;padding:14px;background:#19c95b;color:#06150a;border:0;border-radius:4px;font-weight:900}
+.toast{position:fixed;z-index:100;bottom:20px;left:50%;transform:translate(-50%,20px);background:#eee;color:#111;padding:11px 17px;border-radius:3px;font-size:12px;font-weight:900;opacity:0;transition:.2s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1450px){.product-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.product-photo{height:130px}}
+@media(max-width:1050px){.main-layout{grid-template-columns:190px minmax(0,1fr)}.top-showcase{grid-template-columns:minmax(0,1fr) 225px}.tab-banner{height:210px}.navlink{padding:0 14px}.footer-row{grid-template-columns:repeat(3,1fr)}.footer-cell:nth-child(3){border-right:0}.footer-cell:nth-child(4),.footer-cell:nth-child(5){display:none}}
+@media(max-width:760px){.topline{font-size:10px;padding:0 10px}.topline .middle,.topline .right{display:none}.hero-banner{height:170px;background-size:auto 100%;background-position:left center}.hero-search{right:12px;top:auto;bottom:10px}.searchbox{width:min(230px,55vw);height:39px}.hero-cart{width:42px;height:42px;font-size:19px}.navbar{overflow-x:auto;padding:0 8px;gap:4px;position:static}.navlink{flex:0 0 auto;padding:0 12px;font-size:13px}.navlink .ico{font-size:16px}.page{padding:8px 9px 0}.main-layout{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:1fr 1fr;gap:7px}.sidebox{min-width:0}.side-title{font-size:14px;padding:0 9px}.side-item{font-size:11px;padding:5px 2px}.side-promo{font-size:14px}.top-showcase{grid-template-columns:1fr}.tab-banner{height:170px}.cart-panel{min-height:160px}.cart-empty{min-height:72px;margin:7px 0}.cart-empty .bigcart{font-size:32px}.cart-empty small{display:none}.catalog{margin-top:8px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.product-photo{height:125px}.product-name{font-size:12px}.product-price{font-size:21px}.footer-row{grid-template-columns:1fr 1fr}.footer-cell{border-right:0;border-bottom:1px solid #333;justify-content:flex-start}.footer-cell:nth-child(3){display:none}.footer-cell:last-child{display:none}}
+@media(max-width:390px){.product-grid{grid-template-columns:1fr 1fr}.searchbox{width:190px}.side-item{font-size:10px}.tab-banner{height:145px}}
+</style>
+</head>
+<body>
+<div class="topline">
+  <div><b>☎ (21) 99738-4023</b> &nbsp;|&nbsp; Delivery para toda a região!</div>
+  <div class="middle">DEUS AJUDA QUEM CEDO MADRUGA... ♛</div>
+  <div class="right"><span>🚚 Entrega Rápida</span><span>◈ Compra segura</span><span>🎧 SAC</span></div>
+</div>
+
+<header class="hero-banner" aria-label="Banca Seu Madruga">
+  <div class="hero-search">
+    <label class="searchbox"><span>⌕</span><input id="searchInput" type="search" placeholder="Buscar produtos..." aria-label="Buscar produtos"></label>
+    <button class="hero-cart" onclick="openDrawer()" aria-label="Abrir carrinho">🛒<span class="bubble" id="cartBubble">0</span></button>
+  </div>
+</header>
+
+<nav class="navbar">
+  <a class="navlink active" href="#inicio" onclick="setSection('tabacaria')"><span class="ico">⌂</span> Início</a>
+  <a class="navlink" href="#tabacaria" onclick="setSection('tabacaria')"><span class="ico">🚬</span> Tabacaria</a>
+  <a class="navlink" href="#conveniencia" onclick="setSection('doces')"><span class="ico">🛒</span> Conveniência</a>
+  <a class="navlink" href="#promocoes" onclick="showAll()"><span class="ico">★</span> Promoções</a>
+  <a class="navlink" href="#sobre"><span class="ico">▦</span> Sobre Nós</a>
+</nav>
+
+<main class="page" id="inicio">
+<div class="main-layout">
+  <aside class="sidebar">
+    <div class="sidebox">
+      <div class="side-title"><span class="ico">🚬</span> TABACARIA</div>
+      <div class="side-list">
+        <button class="side-item" onclick="setFilter('isqueiros')"><span class="em">🔥</span> Isqueiros <span class="arrow">›</span></button>
+        <button class="side-item" onclick="setFilter('cinzeiros')"><span class="em">🖤</span> Cinzeiros <span class="arrow">›</span></button>
+        <button class="side-item" onclick="setFilter('piteiras')"><span class="em">🥢</span> Piteiras <span class="arrow">›</span></button>
+        <button class="side-item" onclick="setFilter('dichavadores')"><span class="em">⚙️</span> Dichavadores <span class="arrow">›</span></button>
+        <button class="side-item" onclick="setFilter('seda-filtros')"><span class="em">📦</span> Seda e Filtros <span class="arrow">›</span></button>
+        <button class="side-item" onclick="setFilter('bandejas')"><span class="em">▱</span> Bandejas <span class="arrow">›</span></button>
+        <button class="side-item" onclick="setFilter('cases')"><span class="em">🧰</span> Cases e Acessórios <span class="arrow">›</span></button>
+        <button class="side-item" onclick="setFilter('tabacaria')"><span class="em">☷</span> Outros Acessórios <span class="arrow">›</span></button>
+      </div>
+      <div class="side-promo"><span class="crown">♛</span><span>Qualidade<br>e preço justo!</span></div>
+    </div>
+    <div class="sidebox">
+      <div class="side-title"><span class="ico">🛒</span> CONVENIÊNCIA</div>
+      <div class="side-list">
+        <button class="side-item" onclick="setFilter('doces')"><span class="em">🍬</span> Doces e Chocolates <span class="arrow">›</span></button>
+        <button class="side-item" onclick="setFilter('salgadinhos')"><span class="em">🍿</span> Salgadinhos <span class="arrow">›</span></button>
+        <button class="side-item" onclick="setFilter('biscoitos')"><span class="em">🍪</span> Biscoitos <span class="arrow">›</span></button>
+        <button class="side-item" onclick="setFilter('utilidades')"><span class="em">⭐</span> Utilidades <span class="arrow">›</span></button>
+        <button class="side-item" onclick="setFilter('all')"><span class="em">➕</span> Ver tudo <span class="arrow">›</span></button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <div class="top-showcase">
+      <div class="tab-banner" role="img" aria-label="Banner Tabacaria — isqueiros, cinzeiros e acessórios"></div>
+      <aside class="cart-panel">
+        <div class="cart-heading">🛒 Seu Carrinho</div>
+        <div class="cart-empty" id="cartSummary">
+          <div class="bigcart">🛒</div><strong>Seu carrinho está vazio!</strong><small>Adicione produtos para finalizar seu pedido.</small>
+        </div>
+        <div class="cart-total"><span>Total:</span><span id="cartTotal">R$ 0,00</span></div>
+        <button class="checkout-button" onclick="openCheckout()">☏ &nbsp; Finalizar Pedido pelo WhatsApp</button>
+      </aside>
+    </div>
+
+    <section class="catalog" id="tabacaria">
+      <div class="catalog-head">
+        <h2><span>♨</span> <span id="catalogTitle">Destaques da Tabacaria</span></h2>
+        <small onclick="showAll()">Ver todos →</small>
+      </div>
+      <div class="filters" id="filters">
+        <button class="filter active" data-filter="tabacaria" onclick="setFilter('tabacaria')">Tabacaria</button>
+        <button class="filter" data-filter="doces" onclick="setFilter('doces')">Doces</button>
+        <button class="filter" data-filter="salgadinhos" onclick="setFilter('salgadinhos')">Salgadinhos</button>
+        <button class="filter" data-filter="utilidades" onclick="setFilter('utilidades')">Utilidades</button>
+        <button class="filter" data-filter="all" onclick="setFilter('all')">Todos</button>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+  </div>
+</div>
+
+<section class="catalog" id="conveniencia" style="margin-top:12px">
+  <div class="catalog-head"><h2>🛒 Conveniência</h2><small onclick="setFilter('all')">Ver todos →</small></div>
+  <div class="product-grid" id="convenienceGrid"></div>
+</section>
+
+<section class="catalog" id="sobre" style="margin-top:12px">
+  <div class="catalog-head"><h2>♛ Sobre a Banca Seu Madruga</h2></div>
+  <p style="color:#aaa;line-height:1.6;font-size:14px;margin:5px 4px 10px">Deus ajuda quem cedo madruga. Escolha seus produtos no catálogo, confira o carrinho e finalize seu pedido pelo WhatsApp. O atendimento confirma disponibilidade, entrega e pagamento.</p>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="footer-row">
+    <div class="footer-cell"><span class="ficon">🚚</span><span>Entrega Rápida<small>Consulte sua região</small></span></div>
+    <div class="footer-cell"><span class="ficon">◈</span><span>Compra Segura<small>Pedido confirmado no WhatsApp</small></span></div>
+    <div class="footer-cell"><span class="ficon">🎧</span><span>Atendimento Especializado<small>Tire suas dúvidas</small></span></div>
+    <div class="footer-cell"><span class="ficon">☏</span><span>SAC: (21) 99738-4023<small>Chame no WhatsApp</small></span></div>
+    <div class="footer-cell">SEU MADRUGA<br>SEMPRE COM VOCÊ! ♛</div>
+  </div>
+</footer>
+
+<div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head"><h2>Seu Carrinho</h2><button class="close" onclick="closeDrawer()">×</button></div>
+  <div class="drawer-items" id="drawerItems"><p style="color:#999">Seu carrinho está vazio.</p></div>
+  <div class="drawer-sum"><span>Total</span><span id="drawerTotal">R$ 0,00</span></div>
+  <button class="checkout-button" onclick="openCheckout()">FINALIZAR PELO WHATSAPP</button>
+</aside>
+
+<div class="modal" id="checkoutModal">
+  <div class="modal-card">
+    <div class="modal-head"><h2>Finalizar pedido</h2><button class="close" onclick="closeCheckout()">×</button></div>
+    <p style="color:#aaa;font-size:13px">Confira seus dados. O WhatsApp abrirá com o resumo do pedido.</p>
+    <form id="checkoutForm">
+      <div class="form-grid">
+        <div class="field"><label for="name">Nome *</label><input id="name" required placeholder="Seu nome"></div>
+        <div class="field"><label for="phone">WhatsApp *</label><input id="phone" required placeholder="(21) 99999-9999"></div>
+        <div class="field"><label for="delivery">Recebimento</label><select id="delivery"><option>Entrega</option><option>Retirada combinada</option></select></div>
+        <div class="field"><label for="payment">Pagamento</label><select id="payment"><option>Pix</option><option>Dinheiro</option><option>Cartão</option></select></div>
+        <div class="field full"><label for="address">Endereço</label><input id="address" placeholder="Rua, número, bairro e cidade"></div>
+        <div class="field full"><label for="observation">Observação</label><textarea id="observation" rows="2" placeholder="Referência, troco ou observação"></textarea></div>
+      </div>
+      <button class="form-submit" type="submit">ENVIAR PEDIDO PELO WHATSAPP</button>
+    </form>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const WHATSAPP_NUMBER = "5521997384023";
+const products = [
+  {id:1,name:"Isqueiro BIC Original",category:"tabacaria",sub:"isqueiros",price:4.99,image:"assets/isqueiro-bic.jpg"},
+  {id:2,name:"Isqueiro Maçarico Turbo",category:"tabacaria",sub:"isqueiros",price:24.99,image:"assets/macarico.jpg"},
+  {id:3,name:"Cinzeiro Seu Madruga Preto",category:"tabacaria",sub:"cinzeiros",price:14.99,image:"assets/cinzeiro.jpg"},
+  {id:4,name:"Seda RAW",category:"tabacaria",sub:"seda-filtros",price:9.99,image:"assets/seda-raw.jpg"},
+  {id:5,name:"Filtros 6mm",category:"tabacaria",sub:"seda-filtros",price:7.99,image:"assets/filtros.jpg"},
+  {id:6,name:"Dichavador de Metal",category:"tabacaria",sub:"dichavadores",price:19.99,image:"assets/dichavador.jpg"},
+  {id:7,name:"Bandeja de Metal",category:"tabacaria",sub:"bandejas",price:29.99,image:"assets/bandeja.jpg"},
+  {id:8,name:"Piteira de Vidro",category:"tabacaria",sub:"piteiras",price:12.99,image:"assets/piteira.jpg"},
+  {id:9,name:"Chocolate ao Leite",category:"doces",sub:"doces",price:7.99,image:"https://images.unsplash.com/photo-1548907040-4d42c6f5c8f0?auto=format&fit=crop&w=800&q=80"},
+  {id:10,name:"Bala Sortida",category:"doces",sub:"doces",price:3.99,image:"https://images.unsplash.com/photo-1582058091505-f87a2e55a40f?auto=format&fit=crop&w=800&q=80"},
+  {id:11,name:"Batata Chips",category:"salgadinhos",sub:"salgadinhos",price:8.99,image:"https://images.unsplash.com/photo-1566478989037-eec170784d0b?auto=format&fit=crop&w=800&q=80"},
+  {id:12,name:"Amendoim",category:"salgadinhos",sub:"salgadinhos",price:6.99,image:"https://images.unsplash.com/photo-1567892737950-30c4db37cd89?auto=format&fit=crop&w=800&q=80"},
+  {id:13,name:"Biscoito Recheado",category:"biscoitos",sub:"biscoitos",price:4.99,image:"https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=800&q=80"},
+  {id:14,name:"Copo Térmico",category:"utilidades",sub:"utilidades",price:29.99,image:"https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=800&q=80"}
+];
+let cart = [];
+let currentFilter = "tabacaria";
+let searchTerm = "";
+const money = n => n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+
+function productCard(p){
+  return `<article class="product-card">
+    <div class="product-photo"><img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/500x400/111/eee?text=Banca+Seu+Madruga'"></div>
+    <div class="product-name">${p.name}</div>
+    <div class="product-price">${money(p.price)}</div>
+    <button class="add-button" onclick="addToCart(${p.id})">🛒 &nbsp; Adicionar</button>
+  </article>`;
+}
+function renderProducts(){
+  const query = searchTerm.trim().toLocaleLowerCase("pt-BR");
+  let shown = products.filter(p=>{
+    const matchesSearch = !query || p.name.toLocaleLowerCase("pt-BR").includes(query);
+    const matchesFilter = currentFilter==="all" || p.category===currentFilter || p.sub===currentFilter;
+    return matchesSearch && matchesFilter;
+  });
+  document.getElementById("productGrid").innerHTML = shown.length ? shown.map(productCard).join("") : '<div class="no-results">Nenhum produto encontrado nessa categoria.</div>';
+  const convenience = products.filter(p=>p.category!=="tabacaria");
+  document.getElementById("convenienceGrid").innerHTML = convenience.map(productCard).join("");
+  const titles = {tabacaria:"Destaques da Tabacaria",isqueiros:"Isqueiros",cinzeiros:"Cinzeiros",piteiras:"Piteiras",dichavadores:"Dichavadores","seda-filtros":"Sedas e Filtros",bandejas:"Bandejas",cases:"Cases e Acessórios",doces:"Doces e Chocolates",salgadinhos:"Salgadinhos",biscoitos:"Biscoitos",utilidades:"Utilidades",all:"Todos os Produtos"};
+  document.getElementById("catalogTitle").textContent = titles[currentFilter] || "Destaques da Tabacaria";
+  document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b.dataset.filter===currentFilter));
+}
+function setFilter(filter){
+  currentFilter=filter;
+  renderProducts();
+  document.getElementById("tabacaria").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function setSection(section){setFilter(section)}
+function showAll(){setFilter("all")}
+function addToCart(id){
+  const p=products.find(x=>x.id===id);
+  const item=cart.find(x=>x.id===id);
+  if(item)item.qty++;else cart.push({...p,qty:1});
+  updateCart();
+  showToast(p.name+" adicionado ao carrinho");
+}
+function changeQty(id,delta){
+  const item=cart.find(x=>x.id===id);
+  if(!item)return;
+  item.qty+=delta;
+  if(item.qty<=0)cart=cart.filter(x=>x.id!==id);
+  updateCart();
+}
+function updateCart(){
+  const count=cart.reduce((s,p)=>s+p.qty,0);
+  const total=cart.reduce((s,p)=>s+p.price*p.qty,0);
+  document.getElementById("cartBubble").textContent=count;
+  document.getElementById("cartTotal").textContent=money(total);
+  document.getElementById("drawerTotal").textContent=money(total);
+  const summary=document.getElementById("cartSummary");
+  if(!cart.length){
+    summary.innerHTML='<div class="bigcart">🛒</div><strong>Seu carrinho está vazio!</strong><small>Adicione produtos para finalizar seu pedido.</small>';
+    document.getElementById("drawerItems").innerHTML='<p style="color:#999">Seu carrinho está vazio.</p>';
+    return;
+  }
+  summary.innerHTML=`<div style="font-size:13px;color:#ddd;text-align:left;width:100%">${cart.map(p=>`<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #292929"><span>${p.qty}× ${p.name}</span><b>${money(p.price*p.qty)}</b></div>`).join("")}</div>`;
+  document.getElementById("drawerItems").innerHTML=cart.map(p=>`
+    <div class="drawer-item">
+      <div><b>${p.name}</b><small>${money(p.price)} cada • ${money(p.price*p.qty)}</small></div>
+      <div class="qty"><button onclick="changeQty(${p.id},-1)">−</button><b>${p.qty}</b><button onclick="changeQty(${p.id},1)">+</button></div>
+    </div>`).join("");
+}
+function openDrawer(){document.getElementById("drawer").classList.add("open");document.getElementById("drawerBackdrop").classList.add("show")}
+function closeDrawer(){document.getElementById("drawer").classList.remove("open");document.getElementById("drawerBackdrop").classList.remove("show")}
+function openCheckout(){
+  if(!cart.length){showToast("Adicione produtos antes de finalizar");return}
+  openDrawer(); 
+  document.getElementById("checkoutModal").classList.add("show");
+}
+function closeCheckout(){document.getElementById("checkoutModal").classList.remove("show")}
+function showToast(msg){
+  const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");
+  clearTimeout(window.toastTimeout);window.toastTimeout=setTimeout(()=>t.classList.remove("show"),1800);
+}
+document.getElementById("searchInput").addEventListener("input",e=>{
+  searchTerm=e.target.value;
+  currentFilter="all";
+  renderProducts();
+});
+document.getElementById("checkoutForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  if(!cart.length)return;
+  const name=document.getElementById("name").value.trim();
+  const phone=document.getElementById("phone").value.trim();
+  const delivery=document.getElementById("delivery").value;
+  const payment=document.getElementById("payment").value;
+  const address=document.getElementById("address").value.trim();
+  const observation=document.getElementById("observation").value.trim();
+  if(delivery==="Entrega"&&!address){alert("Informe o endereço para entrega.");document.getElementById("address").focus();return;}
+  const lines=cart.map(p=>`• ${p.qty}x ${p.name} — ${money(p.price*p.qty)}`).join("\n");
+  const total=cart.reduce((s,p)=>s+p.price*p.qty,0);
+  const message=`Olá! Quero fazer um pedido na Banca Seu Madruga.\n\n*CLIENTE*\nNome: ${name}\nWhatsApp: ${phone}\nRecebimento: ${delivery}\n${delivery==="Entrega"?"Endereço: "+address:""}\nPagamento: ${payment}\n${observation?"Observação: "+observation:""}\n\n*ITENS*\n${lines}\n\n*TOTAL ESTIMADO: ${money(total)}*\n\nPode confirmar disponibilidade, entrega e valor final?`;
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,"_blank");
+  closeCheckout();closeDrawer();
+});
+renderProducts();
+updateCart();
+</script>
+</body>
+</html>
