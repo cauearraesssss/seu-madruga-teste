@@ -127,6 +127,43 @@ a{color:inherit;text-decoration:none}
 .sac-floating:hover{filter:brightness(1.08);transform:translateY(-2px)}
 @media(max-width:760px){.sac-floating{right:12px;bottom:12px;padding:10px 13px}}
 
+
+/* Clean redesign */
+:root{--bg:#f4f6f4;--panel:#fff;--panel2:#f8faf8;--line:#e2e8e3;--white:#17211a;--muted:#68756c;--green:#168447;--gold:#b38a2e}
+body{background:var(--bg);color:var(--white)}
+.topline{background:#14251b;border:0;color:#dce9df}.topline .middle{color:#fff}.topline .right{color:#dce9df}
+.hero-banner{height:clamp(130px,13vw,190px);background-color:#17251c;background-size:cover}
+.hero-search{top:50%;transform:translateY(-50%)}
+.searchbox{background:#fff;border:1px solid #dce4dd;box-shadow:0 5px 18px #07180d22}.searchbox span{color:#526257}.searchbox input{color:#17211a}.searchbox input::placeholder{color:#89958c}
+.hero-cart{background:#fff;color:#17211a;border-color:#dce4dd}
+.navbar{background:#fff;border-bottom:1px solid #e2e8e3;box-shadow:0 3px 14px #14251b0b}
+.navlink{color:#526157;border-radius:7px}.navlink:hover,.navlink.active{background:#edf5ef;border-color:#d8e8dc;box-shadow:inset 0 -3px #168447;color:#145c32}
+.page{max-width:1440px;padding:18px 20px 0}.main-layout{grid-template-columns:220px minmax(0,1fr);gap:16px}
+.sidebox,.cart-panel,.catalog{background:#fff;border:1px solid #e1e8e2;border-radius:12px;box-shadow:0 5px 18px #14251b08}
+.side-title{border-bottom:1px solid #edf1ed;color:#1c2b21}.side-item{color:#526157;border-bottom-color:#f0f3f0;border-radius:5px}.side-item:hover{background:#f1f7f2;color:#145c32}
+.side-promo{background:#f4f8f4;border-color:#e3ebe4;border-radius:8px;color:#34463a}.side-promo .crown{color:#b38a2e}
+.tab-banner{border:1px solid #e1e8e2;border-radius:12px}.cart-panel{padding:14px}.cart-heading{border-color:#edf1ed}
+.cart-empty{background:#f7faf7;border:1px dashed #dce6de;border-radius:9px;color:#68756c}.cart-empty .bigcart{color:#9aa99d}.cart-empty strong{color:#24352a}
+.cart-total{border-color:#edf1ed}.checkout-button{background:#168447;border:1px solid #168447;color:#fff;text-shadow:none;border-radius:8px;box-shadow:none}
+.catalog{margin-top:16px;padding:14px}.catalog-head{padding:0 2px 12px}.catalog-head h2{font-size:22px;color:#1c2b21}.catalog-head small{color:#168447}
+.filters{gap:8px;margin-bottom:12px}.filter{background:#f5f8f5;border:1px solid #e0e8e1;color:#536258;border-radius:20px;padding:8px 14px}
+.filter.active,.filter:hover{background:#168447;color:#fff;border-color:#168447}
+.product-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.product-card{background:#fff;border:1px solid #e5ebe6;border-radius:10px;padding:10px;box-shadow:0 3px 12px #14251b08}
+.product-card:hover{transform:translateY(-3px);border-color:#a9c9b1;box-shadow:0 8px 20px #14251b12}
+.product-photo{height:140px;background:#f5f7f5;border-radius:7px}.product-name{color:#27362c;font-size:14px}.product-price{color:#176f3b;font-size:23px}
+.add-button{background:#f0f6f1;border:1px solid #cfe1d2;color:#176f3b;border-radius:7px}.add-button:hover{background:#168447;color:#fff;border-color:#168447}
+.no-results{border-color:#dce6de;color:#68756c;border-radius:8px}
+.footer{background:#14251b;border:0;color:#e6eee8;margin-top:18px}.footer-cell{border-color:#405448}.footer-cell small{color:#b8c9bc}
+.drawer{background:#fff;color:#17211a;border-color:#dce5dd}.drawer-head,.drawer-sum{border-color:#e4ebe5}.drawer-item{border-color:#edf1ed}.drawer-item small{color:#758178}
+.qty button{background:#f1f6f2;color:#1d5732;border-color:#d7e4d9;border-radius:5px}.close{color:#24352a}
+.modal-card{background:#fff;color:#17211a;border-color:#dce5dd;border-radius:12px}.modal-card p{color:#68756c!important}
+.field label{color:#536258}.field input,.field select,.field textarea{background:#f8faf8;color:#17211a;border-color:#dce5dd;border-radius:7px}
+.form-submit{background:#168447;color:#fff;border-radius:8px}.sac-floating{background:#168447;color:#fff;border-color:#168447;box-shadow:0 5px 18px #14251b24}
+@media(max-width:1450px){.product-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1050px){.main-layout{grid-template-columns:190px minmax(0,1fr)}}
+@media(max-width:760px){.page{padding:10px 10px 0}.navbar{box-shadow:none}.sidebar{gap:8px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.product-card{padding:8px}.product-photo{height:128px}.catalog{padding:11px}.catalog-head h2{font-size:19px}.footer{padding:10px}}
+
 </style>
 </head>
 
@@ -171,6 +208,7 @@ a{color:inherit;text-decoration:none}
     <div class="sidebox">
       <div class="side-title"><span class="ico">🛒</span> CONVENIÊNCIA</div>
       <div class="side-list">
+        <button class="side-item" onclick="setFilter('bebidas')"><span class="em">🥤</span> Bebidas <span class="arrow">›</span></button>
         <button class="side-item" onclick="setFilter('doces')"><span class="em">🍬</span> Doces e Chocolates <span class="arrow">›</span></button>
         <button class="side-item" onclick="setFilter('salgadinhos')"><span class="em">🍿</span> Salgadinhos <span class="arrow">›</span></button>
         <button class="side-item" onclick="setFilter('biscoitos')"><span class="em">🍪</span> Biscoitos <span class="arrow">›</span></button>
@@ -196,10 +234,11 @@ a{color:inherit;text-decoration:none}
     <section class="catalog" id="tabacaria">
       <div class="catalog-head">
         <h2><span>♨</span> <span id="catalogTitle">Destaques da Tabacaria</span></h2>
-        <small onclick="showAll()">Ver todos →</small>
+        <label style="display:flex;align-items:center;gap:7px;font-size:12px;color:#68756c">Ordenar <select id="sortSelect" aria-label="Ordenar produtos" style="border:1px solid #dce5dd;background:#f8faf8;color:#27362c;border-radius:7px;padding:7px"><option value="featured">Recomendados</option><option value="price-asc">Menor preço</option><option value="price-desc">Maior preço</option><option value="name">Nome A–Z</option></select></label>
       </div>
       <div class="filters" id="filters">
         <button class="filter active" data-filter="tabacaria" onclick="setFilter('tabacaria')">Tabacaria</button>
+        <button class="filter" data-filter="bebidas" onclick="setFilter('bebidas')">Bebidas</button>
         <button class="filter" data-filter="doces" onclick="setFilter('doces')">Doces</button>
         <button class="filter" data-filter="salgadinhos" onclick="setFilter('salgadinhos')">Salgadinhos</button>
         <button class="filter" data-filter="utilidades" onclick="setFilter('utilidades')">Utilidades</button>
@@ -210,7 +249,7 @@ a{color:inherit;text-decoration:none}
   </div>
 </div>
 
-<section class="catalog" id="conveniencia" style="margin-top:12px">
+<section class="catalog" id="conveniencia" style="margin-top:12px;display:none">
   <div class="catalog-head"><h2>🛒 Conveniência</h2><small onclick="setFilter('all')">Ver todos →</small></div>
   <div class="product-grid" id="convenienceGrid"></div>
 </section>
@@ -292,7 +331,9 @@ const products = [
 ];
 
 let cart = [];
+try { cart = JSON.parse(localStorage.getItem("seuMadrugaCart") || "[]"); if (!Array.isArray(cart)) cart = []; } catch (_) { cart = []; }
 let currentFilter = "tabacaria";
+let sortMode = "featured";
 let searchTerm = "";
 
 const money = n => n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
@@ -323,17 +364,13 @@ function renderProducts(){
     );
   }
 
+  if (sortMode === "price-asc") shown.sort((a,b)=>a.price-b.price);
+  if (sortMode === "price-desc") shown.sort((a,b)=>b.price-a.price);
+  if (sortMode === "name") shown.sort((a,b)=>a.name.localeCompare(b.name,"pt-BR"));
   document.getElementById("productGrid").innerHTML = shown.length
     ? shown.map(productCard).join("")
-    : '<div class="no-results">Nenhum produto encontrado nessa categoria.</div>';
-
-  const convenience = matchingProducts.filter(p => p.category !== "tabacaria");
-  document.getElementById("convenienceGrid").innerHTML = convenience.map(productCard).join("");
-
-  const convenienceSection = document.getElementById("conveniencia");
-  convenienceSection.style.display = (!query && (currentFilter === "all" || currentFilter === "tabacaria"))
-    ? "block"
-    : "none";
+    : '<div class="no-results">Nenhum produto encontrado. Tente outro termo ou categoria.</div>';
+  document.getElementById("conveniencia").style.display = "none";
 
   const titles = {
     tabacaria:"Destaques da Tabacaria",
@@ -384,9 +421,9 @@ function goHome(){
 function goConvenience(){
   searchTerm = "";
   document.getElementById("searchInput").value = "";
-  currentFilter = "all";
+  currentFilter = "bebidas";
   renderProducts();
-  document.getElementById("conveniencia").scrollIntoView({behavior:"smooth",block:"start"});
+  document.getElementById("tabacaria").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
 function showAll(){
@@ -418,6 +455,7 @@ function changeQty(id,delta){
 }
 
 function updateCart(){
+  try { localStorage.setItem("seuMadrugaCart", JSON.stringify(cart)); } catch (_) {}
   const count=cart.reduce((s,p)=>s+p.qty,0);
   const total=cart.reduce((s,p)=>s+p.price*p.qty,0);
 
@@ -480,6 +518,12 @@ function showToast(msg){
   clearTimeout(window.toastTimeout);
   window.toastTimeout=setTimeout(()=>t.classList.remove("show"),1800);
 }
+
+document.getElementById("sortSelect").addEventListener("change",e=>{
+  sortMode=e.target.value;
+  renderProducts();
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeDrawer();closeCheckout();}});
 
 document.getElementById("searchInput").addEventListener("input",e=>{
   searchTerm=e.target.value;
