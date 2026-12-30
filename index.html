@@ -199,6 +199,8 @@ body,main,.page,.catalog,.sidebox,.cart-panel,.product-card,.product-photo,.draw
 .tabacaria-info h3{font-size:25px;letter-spacing:2px;margin:0 0 10px;font-weight:800}
 .tabacaria-info p{color:#ccc;max-width:460px;line-height:1.6;margin:0 0 20px}
 .tabacaria-info a{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;background:#fff;color:#080808;border-radius:6px;font-weight:800;font-size:13px;letter-spacing:.5px}
+.tabacaria-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.tabacaria-actions button{padding:13px 20px;background:#080808;color:#fff;border:1px solid #fff;border-radius:6px;font-weight:800;font-size:13px;letter-spacing:.5px}
 </style>
 </head>
 
@@ -209,7 +211,12 @@ body,main,.page,.catalog,.sidebox,.cart-panel,.product-card,.product-photo,.draw
   <div class="right"><span>🚚 Entrega Rápida</span><span>◈ Compra segura</span><a href="https://wa.me/5521997384023?text=Ol%C3%A1%21%20Preciso%20de%20ajuda%20com%20a%20Banca%20Seu%20Madruga." target="_blank" rel="noopener noreferrer">🎧 SAC</a></div>
 </div>
 
-<header class="hero-banner" aria-label="Banca Seu Madruga"></header>
+<header class="hero-banner" aria-label="Banca Seu Madruga">
+  <div class="hero-search">
+    <label class="searchbox"><span>⌕</span><input id="heroSearchInput" type="search" placeholder="Buscar produtos..." aria-label="Buscar produtos"></label>
+    <button class="hero-cart" type="button" onclick="openDrawer()" aria-label="Abrir carrinho">🛒<span class="bubble" id="heroCartBubble">0</span></button>
+  </div>
+</header>
 
 <nav class="navbar">
   <a class="navlink active" href="#inicio" onclick="goHome()"><span class="ico">⌂</span> Início</a>
@@ -416,7 +423,7 @@ function renderProducts(){
   if (sortMode === "price-desc") shown.sort((a,b)=>b.price-a.price);
   if (sortMode === "name") shown.sort((a,b)=>a.name.localeCompare(b.name,"pt-BR"));
   document.getElementById("productGrid").innerHTML = currentFilter === "tabacaria" && !query
-    ? '<div class="tabacaria-info"><div class="tabacaria-mark">♨</div><h3>ÁREA DA TABACARIA</h3><p>Consulte a equipe sobre informações e disponibilidade pelo WhatsApp.</p><a href="https://wa.me/5521997384023?text=Ol%C3%A1%21%20Quero%20consultar%20a%20tabacaria." target="_blank" rel="noopener noreferrer">FALAR COM A EQUIPE NO WHATSAPP</a></div>'
+    ? '<div class="tabacaria-info"><div class="tabacaria-mark">♨</div><h3>TABACARIA SEU MADRUGA</h3><p>Área exclusiva da tabacaria. Para consultar atendimento, informações e disponibilidade, fale diretamente com nossa equipe.</p><div class="tabacaria-actions"><a href="https://wa.me/5521997384023?text=Ol%C3%A1%21%20Quero%20consultar%20a%20tabacaria." target="_blank" rel="noopener noreferrer">CONSULTAR PELO WHATSAPP</a><button type="button" onclick="setFilter('conveniencia')">VER CONVENIÊNCIA</button></div></div>'
     : shown.length ? shown.map(productCard).join("")
     : '<div class="no-results">Nenhum produto encontrado. Tente outro termo ou categoria.</div>';
   document.getElementById("conveniencia").style.display = "none";
@@ -509,6 +516,8 @@ function updateCart(){
   const total=cart.reduce((s,p)=>s+p.price*p.qty,0);
 
   document.getElementById("cartBubble").textContent=count;
+  const heroBubble=document.getElementById("heroCartBubble");
+  if(heroBubble) heroBubble.textContent=count;
   document.getElementById("cartTotal").textContent=money(total);
   document.getElementById("drawerTotal").textContent=money(total);
 
@@ -574,11 +583,17 @@ document.getElementById("sortSelect").addEventListener("change",e=>{
 });
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeDrawer();closeCheckout();}});
 
-document.getElementById("searchInput").addEventListener("input",e=>{
-  searchTerm=e.target.value;
+function applySearch(value,source){
+  searchTerm=value;
   currentFilter="all";
+  const catalogInput=document.getElementById("searchInput");
+  const heroInput=document.getElementById("heroSearchInput");
+  if(source!=="catalog" && catalogInput) catalogInput.value=value;
+  if(source!=="hero" && heroInput) heroInput.value=value;
   renderProducts();
-});
+}
+document.getElementById("searchInput").addEventListener("input",e=>applySearch(e.target.value,"catalog"));
+document.getElementById("heroSearchInput").addEventListener("input",e=>applySearch(e.target.value,"hero"));
 
 document.getElementById("checkoutForm").addEventListener("submit",e=>{
   e.preventDefault();
